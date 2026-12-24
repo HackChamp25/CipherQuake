@@ -8,7 +8,7 @@ Measured on 24 December 2026 with `pnpm measure` (15 seconds per scheme, fixed s
 | --- | --- | --- |
 | TOY-KEM-32 | n=32, k=2, q=3329, secrets and noise in {-2..2}, 32-bit message, no compression | 0 failures in 42,060 round trips. Noise standard deviation 11.4, worst seen 64, limit 832 |
 | TOY-SIG-32 | n=32, k=l=2, q=40961, tau=6, beta=12, gamma1=gamma2=2048 | 0 of 30,480 honest signatures rejected. 2.20 signing attempts on average, worst 17 |
-| TOY-CURVE-24 | y² = x³ - 3x + 31 over p=16777199, prime order 16782299 | Shared secrets agree in every test run. No attack yet; that is Phase 2 |
+| TOY-CURVE-24 | y² = x³ - 3x + 31 over p=16777199, prime order 16782299 | Shared secrets agree in every test run. Broken on purpose by `solveDiscreteLog`, a classical search of about 2 × 4,097 steps at most |
 
 ## Why these values
 
