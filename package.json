@@ -10,13 +10,13 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "pnpm --filter @cipherquake/web dev",
-    "build": "pnpm --filter @cipherquake/web build",
-    "preview": "pnpm --filter @cipherquake/web preview",
+    "dev": "vite apps/web",
+    "build": "vite build apps/web && node apps/web/scripts/static-routes.ts",
+    "preview": "vite preview apps/web",
     "lint": "eslint .",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "e2e": "pnpm --filter @cipherquake/web e2e",
+    "e2e": "node apps/web/node_modules/@playwright/test/cli.js test -c apps/web",
     "measure": "node packages/toy-engine/experiments/measure.ts"
   },
   "devDependencies": {
