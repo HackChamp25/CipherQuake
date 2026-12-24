@@ -1,0 +1,46 @@
+import { useEffect, useRef } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { HeroCopy } from './HeroCopy.tsx'
+import { pages } from '../routes.ts'
+import { Recorder } from '../seismo/Recorder.tsx'
+
+export function Layout() {
+  const { pathname } = useLocation()
+  const path = pathname.replace(/\/+$/, '') || '/'
+  const main = useRef<HTMLElement>(null)
+  const previous = useRef(path)
+
+  useEffect(() => {
+    document.title = pages.find((p) => p.path === path)?.title ?? 'Page not found | CipherQuake'
+    // On navigation (not first load), start the new page at the top and tell screen readers.
+    if (previous.current !== path) {
+      previous.current = path
+      window.scrollTo(0, 0)
+      main.current?.focus({ preventScroll: true })
+    }
+  }, [path])
+
+  return (
+    <>
+      <a className="skip-link" href="#content">Skip to content</a>
+      <header className="site-header">
+        <Link to="/" className="wordmark" aria-label="CipherQuake home">
+          <svg viewBox="0 0 44 24" aria-hidden="true"><path d="M0 13h10l3-5 4 14 5-21 5 17 3-5h14" /></svg>
+          CipherQuake
+        </Link>
+        <nav aria-label="Main">
+          <NavLink to="/" end>Stations</NavLink>
+          <NavLink to="/museum">Museum</NavLink>
+        </nav>
+      </header>
+      <main id="content" ref={main} tabIndex={-1}>
+        <Recorder tall={path === '/'}>{path === '/' && <HeroCopy />}</Recorder>
+        <Outlet />
+      </main>
+      <footer className="site-footer">
+        <p>CipherQuake is open source under the MIT licence. It has no accounts, no tracking and no server.</p>
+        <p>Every attack here runs in your browser against small teaching versions of the algorithms. None of it works on real keys.</p>
+      </footer>
+    </>
+  )
+}
