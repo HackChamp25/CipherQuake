@@ -18,3 +18,6 @@ Claims we could not verify, or chose to leave out. Checked on 24 December 2026.
 - **Library audits.** We rely on each library's README, plus the scope section of Cure53's 2022 hashing report. We did not read the other reports, and did not confirm the 2026 curves audit with Trail of Bits.
 - **When the HQC standard will appear.** NIST says work is under way. We give no date.
 - **Other HQC packages.** Several exist on npm. We did not evaluate them.
+- **Qubit estimates.** We checked each figure against the paper's abstract, not its full argument. Several are preprints. The list is a selection.
+- **The largest quantum computer today.** Trackers disagree, and count different things. The Epicentre shows two published experiments instead of naming a record holder.
+- **Cloudflare's 73%.** Taken from its 2026 Year in Review post. We did not check the underlying data. It covers human HTTPS connections to Cloudflare only.

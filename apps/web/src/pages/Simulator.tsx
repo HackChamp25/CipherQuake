@@ -1,6 +1,7 @@
 import type { Source } from '@cipherquake/bug-library'
 import { toHex, type Point } from '@cipherquake/toy-engine'
 import { useEffect, useRef, useState, type SyntheticEvent } from 'react'
+import { Link } from 'react-router'
 import { Choice } from '../components/Choice.tsx'
 import { Dial } from '../components/Dial.tsx'
 import { ExposurePlanner } from '../components/ExposurePlanner.tsx'
@@ -148,6 +149,7 @@ export function SimulatorPage() {
         <p className="caveat">
           Stand-in, not a quantum computer. A real attack would use Shor’s algorithm. <Cites ids={['shor']} sources={sources} />{' '}
           Here an ordinary classical search breaks a curve small enough to break that way. The key it finds is real; the method would be hopeless against a real curve.
+          To watch Shor’s algorithm itself run on simulated qubits, <Link to="/epicentre">visit the Epicentre</Link>.
         </p>
 
         {run && <Results run={run} protection={protection} lines={lines} />}

@@ -1,6 +1,6 @@
 import type { DemoResult, DemoStep, Variant } from '@cipherquake/bug-library'
 import type { Attack, Line, Protection, Tape } from '../simulator/chat.ts'
-import type { Request, Response, TestReport } from './protocol.ts'
+import type { LabRun, Request, Response, TestReport } from './protocol.ts'
 
 type Handler = (response: Response) => void
 type WithoutId<T> = T extends unknown ? Omit<T, 'id'> : never
@@ -51,6 +51,13 @@ export function runTest(bugId: string, testId: string): Promise<TestReport> {
 export function record(protection: Protection, lines: Line[], seed: string): Promise<Tape> {
   return request({ kind: 'record', protection, lines, seed }, (r, resolve) => {
     if (r.kind === 'record-done') resolve(r.tape)
+  })
+}
+
+export function factor(n: number, onTry: (count: number) => void): Promise<LabRun> {
+  return request({ kind: 'shor', n }, (r, resolve) => {
+    if (r.kind === 'shor-try') onTry(r.count)
+    if (r.kind === 'shor-done') resolve(r.run)
   })
 }
 

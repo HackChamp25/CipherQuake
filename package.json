@@ -2,7 +2,7 @@
   "name": "cipherquake",
   "private": true,
   "version": "0.1.0",
-  "description": "Feel the quantum shock before it hits. Four post-quantum cryptography tools under one roof.",
+  "description": "Feel the quantum shock before it hits. Five post-quantum cryptography tools under one roof.",
   "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@12.30.1",

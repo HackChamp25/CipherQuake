@@ -3,6 +3,7 @@ import { Link } from 'react-router'
 import { Cites, SourceList } from '../components/Sources.tsx'
 
 const stations: { name: string; verb: string; text: string; to: string }[] = [
+  { name: 'Epicentre', verb: 'Run', text: 'Run the quantum algorithm behind the threat, on simulated qubits, and break a tiny lock with it.', to: '/epicentre' },
   { name: 'Museum', verb: 'Learn', text: 'Five real implementation bugs. Read the story, trigger the bug, then find the test that catches it.', to: '/museum' },
   { name: 'Simulator', verb: 'See', text: 'Record an encrypted chat, jump to a Q-Day you choose, and watch it get cracked. Then try again with hybrid protection.', to: '/simulator' },
   { name: 'Shaker', verb: 'Test', text: 'A command-line tool that plants bugs in crypto code and reports which ones your tests miss.', to: '/shaker' },
@@ -20,7 +21,7 @@ export function HubPage() {
   return (
     <>
       <section className="stations" aria-labelledby="stations-title">
-        <h2 id="stations-title">Four stations on one fault line</h2>
+        <h2 id="stations-title">Five stations on one fault line</h2>
         <div className="fault">
           <svg className="fault-line" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
             <path d="M0 70 90 62 130 84 250 48 300 66 420 40 470 78 590 58 640 74 760 36 820 60 930 44 980 82 1090 56 1200 66" />

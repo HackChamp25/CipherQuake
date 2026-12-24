@@ -91,6 +91,23 @@ No. Nobody has proved these problems are hard. People have tried to break them a
 
 ## 6. What each tool teaches
 
+### Epicentre: the quantum attack itself
+
+This is where you see Shor's algorithm run. Your browser pretends to be a small, perfect quantum computer and breaks a tiny RSA lock.
+
+RSA is another lock used today. Its public number is two secret primes multiplied together, such as 35 = 5 × 7. Finding the primes opens it. That is easy for 35 and hopeless, by any known ordinary method, for numbers hundreds of digits long.
+
+Shor's trick is to stop looking for the primes and look for a **rhythm**:
+
+1. Pick a number, say 2, and keep multiplying it by itself, noting the remainder after dividing by 35. The remainders go 2, 4, 8, 16, 32, 29, 23, 11, 22, 9, 18, 1, and then repeat. The rhythm is 12 steps long.
+2. For a huge number, that rhythm is far too long to find by counting. A quantum computer puts all the inputs into one mixed state, so the rhythm is present in it all at once.
+3. You can't simply read it out, because reading gives you one random result. The quantum Fourier transform first makes the unhelpful results cancel out, so the one you get carries a clue to the rhythm.
+4. Ordinary arithmetic turns the rhythm into the primes. Here, half of 12 is 6, and 2 to the power 6 is 64. The numbers either side are 63 and 65. 63 shares a 7 with 35, and 65 shares a 5.
+
+It doesn't always work first time. The page shows the failed attempts too.
+
+The page also lists what researchers think a real attack would need. In 2019 a leading estimate for RSA-2048 was 20 million qubits. An October 2026 paper says about 23,000, of a special kind nobody has built in such numbers. These are plans on paper, not machines, and they don't tell you a date.
+
 ### Museum: good maths, bad code
 
 The maths can be fine while the program using it is broken. Five true stories:
@@ -138,6 +155,8 @@ You get three kinds of file:
 | Part | Real or toy? |
 |---|---|
 | Museum, Simulator, and Shaker's demo | **Toy.** The numbers are deliberately tiny, so attacks finish in seconds. The key recoveries really happen, but only on the toys |
+| Quantum computer in the Epicentre | **Real algorithm on simulated, perfect qubits.** It factors numbers up to 91. It has no use against real keys |
+| Qubit estimates and the 73% figure | **Real published figures,** each with its source |
 | Quantum computer in the Simulator | **Stand-in.** An ordinary search breaks the tiny curve. No quantum computing takes place |
 | KyberSlash timing | **Simulated.** Browsers cannot measure such small differences reliably |
 | Shaker as a tool | **Real.** You can point it at real code |
@@ -155,10 +174,11 @@ Nothing here can break real encryption.
 
 **A five-minute demo:**
 
-1. **Simulator:** record the chat, jump to Q-Day, and watch it get read. Replay with hybrid.
-2. **Museum:** open The Missing Tamper Check. Run the broken version, then the correct one.
-3. **Shaker:** point at 1 of 7, then 7 of 7.
-4. **Bunker:** seal a file, open it, and drop an algorithm. Read the experimental warning aloud.
+1. **Epicentre:** hide a number, run Shor's algorithm, and watch the lock open.
+2. **Simulator:** record the chat, jump to Q-Day, and watch it get read. Replay with hybrid.
+3. **Museum:** open The Missing Tamper Check. Run the broken version, then the correct one.
+4. **Shaker:** point at 1 of 7, then 7 of 7.
+5. **Bunker:** seal a file, open it, and drop an algorithm. Read the experimental warning aloud.
 
 **Questions people will ask:**
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import { Credit } from './Credit.tsx'
 import { HeroCopy } from './HeroCopy.tsx'
 import { pages } from '../routes.ts'
 import { Recorder } from '../seismo/Recorder.tsx'
@@ -30,11 +31,13 @@ export function Layout() {
         </Link>
         <nav aria-label="Main">
           <NavLink to="/" end>Stations</NavLink>
+          <NavLink to="/epicentre">Epicentre</NavLink>
           <NavLink to="/museum">Museum</NavLink>
           <NavLink to="/simulator">Simulator</NavLink>
           <NavLink to="/shaker">Shaker</NavLink>
           <NavLink to="/bunker">Bunker</NavLink>
         </nav>
+        <Credit />
       </header>
       <main id="content" ref={main} tabIndex={-1}>
         <Recorder tall={path === '/'} label={path === '/bunker' ? 'Experimental: not reviewed' : 'Toy parameters: not real security'}>{path === '/' && <HeroCopy />}</Recorder>

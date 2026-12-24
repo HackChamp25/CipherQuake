@@ -11,7 +11,7 @@
 .fault { position: relative; margin-top: clamp(2rem, 5vw, 4rem); }
 .fault-line { position: absolute; left: calc(-1 * var(--gutter)); width: calc(100% + 2 * var(--gutter)); top: -1.4rem; height: 6rem; fill: none; stroke: var(--coral); stroke-width: 2.5; }
 .fault-line path { vector-effect: non-scaling-stroke; }
-.station-list { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2rem; }
+.station-list { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2rem; }
 .station h3 { font: 800 2.4rem/1 var(--display); margin-top: 0.8rem; }
 .station-mark { display: block; width: 3.2rem; fill: var(--lamp); stroke: var(--lamp); stroke-width: 3; stroke-linejoin: round; }
 .station-verb { color: var(--lamp); font-weight: 700; margin-bottom: 0.6rem; }
@@ -26,7 +26,7 @@
 @media (max-width: 40rem) {
   .hero { padding-bottom: 208px; }
 }
-@media (max-width: 60rem) {
+@media (max-width: 72rem) {
   .station-list { grid-template-columns: 1fr; gap: 0; }
   .fault-line { display: none; }
   .station { position: relative; padding: 0 0 2.4rem 4.2rem; border-left: 3px solid var(--coral); margin-left: 1.3rem; }

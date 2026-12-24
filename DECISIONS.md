@@ -87,3 +87,17 @@
 **Bunker has its own worker.** Real and toy cryptography never share a process, and leaving the page ends it.
 
 **The recorder label changes on this page.** "Toy parameters" would be false there.
+
+## Epicentre: the quantum lab
+
+**Simulate the qubits, not the story.** Every amplitude is calculated and each reading is drawn at random, so runs differ and some attempts fail. The page lists the failures.
+
+**21 qubits is the limit, and 91 the largest number.** That is 32 MiB of amplitudes and about 0.3 seconds per attempt. The function refuses anything larger. It is no use against real keys: every extra qubit doubles the memory.
+
+**The multiplication is one step.** A real machine needs many small gates. The page says so. Fourier transform and Hadamard gates are applied one by one.
+
+**Real data is written in, not fetched.** The site promises no requests to other servers. Each figure links to its source.
+
+**Estimates are shown as separate groups, not a trend line.** They assume different hardware, so joining them would suggest a forecast.
+
+**The credit shows a name, a handle and a link the owner chose.** No email address appears anywhere on the site.

@@ -2,12 +2,13 @@
 
 **Feel the quantum shock before it hits.**
 
-CipherQuake is a seismology lab for post-quantum cryptography (PQC). It has four tools under one roof.
+CipherQuake is a seismology lab for post-quantum cryptography (PQC). It has five tools under one roof.
 
 New to cryptography? Start with [LEARN.md](LEARN.md).
 
 | Station | What it does | Status |
 | --- | --- | --- |
+| Epicentre | Run Shor's algorithm on simulated qubits, break a tiny RSA lock, and compare published estimates for a real attack | Open |
 | Museum | Explore real implementation bugs and trigger them safely | Open |
 | Simulator | Record an encrypted chat, jump to a Q-Day you choose, watch it get cracked, then try hybrid protection | Open |
 | Shaker | Plant bugs in crypto code and report which ones the tests miss | Open |
@@ -42,12 +43,13 @@ pnpm measure             # re-measure toy failure rates (about 30 seconds)
 ## How it fits together
 
 ```
-apps/web               Hub and the pages for all four tools (Vite, React)
+apps/web               Hub and the pages for all five tools (Vite, React)
   src/seismo           The one needle: signal, recorder, status
   src/worker           Runs every demo and test off the main thread
   src/simulator        Chat, wiretap, attack and exposure arithmetic
   src/bunker           The vault's own worker, separate from the toy engine
 packages/toy-engine    TOY-KEM, TOY-SIG, TOY-CURVE, seeded randomness
+packages/quantum-lab   Simulated qubits, Shor's algorithm, TOY-RSA
 packages/bug-library   One typed definition per bug, used by Museum and Shaker
 packages/shaker        The cipherquake shake command and its targets
 packages/bunker        The vault, its threat model and its file format
@@ -62,6 +64,12 @@ The Shaker page shows results recorded from real runs. After changing the toy en
 The needle moves only when something happens: a demo step, a test result, a change in your exposure plan, the button on the hub. The background hum is decorative.
 
 There is no backend, no analytics and no request to another server while the site runs. Fonts are self-hosted, and the build adds a strict Content-Security-Policy. Source links go to outside sites, but only when you click them.
+
+## Update the figures
+
+The qubit estimates and the Cloudflare share are written into `apps/web/src/pages/Epicentre.tsx`, each with its source. The site never fetches them live. Check the source before changing a number, and update the date in the note under the list.
+
+The "built by" credit is in `apps/web/src/components/Credit.tsx`.
 
 ## Add an exhibit
 

@@ -47,6 +47,13 @@ main:focus { outline: none; }
 .site-header nav a:hover { border-color: var(--seam); }
 .site-header nav a[aria-current='page'] { border-color: var(--lamp); }
 
+.site-header .wordmark { margin-right: auto; }
+.credit { display: inline-flex; align-items: center; gap: 0.6rem; margin-left: 1rem; color: var(--light); text-decoration: none; line-height: 1.25; }
+.credit svg { width: 2.1rem; height: 2.1rem; padding: 0.15rem; background: var(--lamp); border-radius: 4px; fill: none; stroke: var(--ink); stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round; }
+.credit small { display: block; font-size: 0.75rem; color: var(--light-soft); }
+.credit strong { font-size: 0.9rem; }
+.credit:hover strong { text-decoration: underline; text-decoration-color: var(--lamp); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+
 .site-footer { padding: 2.5rem var(--gutter); border-top: 1px solid var(--seam); color: var(--light-soft); font-size: 0.9rem; }
 .site-footer p { max-width: 75ch; }
 
@@ -76,6 +83,11 @@ main:focus { outline: none; }
 .lamp-quake { background: var(--coral); border-color: var(--coral); border-radius: 0; }
 .toy-label { border: 1px solid var(--lamp); color: var(--lamp); padding: 0 0.6rem; border-radius: 2px; white-space: nowrap; }
 
+@media (max-width: 72rem) {
+  .site-header { flex-wrap: wrap; gap: 0.3rem 1rem; }
+  .site-header nav { order: 1; flex-basis: 100%; flex-wrap: wrap; gap: 0 1.3rem; }
+  .credit { margin-left: 0; }
+}
 @media (max-width: 40rem) {
   :root { --recorder: 9rem; }
   .recorder canvas { height: 4.75rem; }
@@ -84,6 +96,5 @@ main:focus { outline: none; }
   .recorder-status { flex-basis: 100%; }
   .wordmark { font-size: 1.6rem; }
   .wordmark svg { width: 2rem; }
-  .site-header { flex-wrap: wrap; gap: 0 1rem; }
   .site-header nav { flex-wrap: wrap; gap: 0 1.1rem; }
 }
