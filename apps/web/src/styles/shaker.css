@@ -1,0 +1,33 @@
+.shaker > section { padding-top: clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+
+.board { overflow-x: auto; background: var(--paper); color: var(--ink); padding: clamp(0.8rem, 3vw, 2rem); }
+.board table { border-collapse: collapse; width: 100%; }
+.board th, .board td { text-align: left; vertical-align: top; padding: 0.9rem 1.2rem 0.9rem 0; font-weight: 400; }
+.board thead th { font-weight: 700; padding-top: 0; border-bottom: 2px solid var(--ink); }
+.board tbody tr + tr > * { border-top: 1px solid var(--ink-soft); }
+.board-bug { display: block; font: 800 1.6rem/1.1 var(--display); }
+.board-change { display: block; max-width: 55ch; padding-top: 0.2rem; }
+.board a { color: var(--ink); }
+.fate { white-space: nowrap; font-weight: 700; }
+.board .fate-survived { color: var(--red-ink); }
+
+.fates { display: grid; gap: 0.8rem; max-width: 60rem; }
+.fates > div { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 0.2rem 1.5rem; padding-top: 0.8rem; border-top: 1px solid var(--seam); }
+.fates .fate { color: var(--lamp); }
+
+.terminal { background: #081c21; border: 1px solid var(--seam); min-width: 0; }
+.terminal figcaption { padding: 0.6rem 1rem; font-weight: 700; }
+.terminal pre { margin: 0; padding: 0.3rem 1rem 1rem; overflow-x: auto; font: 400 0.85rem/1.7 var(--mono); }
+.terminal code { font: inherit; }
+
+@media (max-width: 52rem) {
+  .fates > div { grid-template-columns: minmax(0, 1fr); }
+  .board thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .board tr, .board tbody th, .board tbody td { display: block; }
+  .board tbody th { padding: 1rem 0 0.4rem; }
+  .board tbody td { padding: 0.1rem 0; border: 0; }
+  .board tbody tr + tr > td { border: 0; }
+  .board tbody td:last-child { padding-bottom: 1rem; }
+  .board tbody td:nth-child(2)::before { content: 'Everyday tests: '; }
+  .board tbody td:nth-child(3)::before { content: 'Thorough tests: '; }
+}

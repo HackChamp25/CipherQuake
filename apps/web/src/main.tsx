@@ -6,6 +6,7 @@ import './styles/base.css'
 import './styles/hub.css'
 import './styles/museum.css'
 import './styles/simulator.css'
+import './styles/shaker.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes } from 'react-router'
@@ -14,6 +15,7 @@ import { ExhibitPage } from './pages/Exhibit.tsx'
 import { HubPage } from './pages/Hub.tsx'
 import { MuseumPage } from './pages/Museum.tsx'
 import { NotFoundPage } from './pages/NotFound.tsx'
+import { ShakerPage } from './pages/Shaker.tsx'
 import { SimulatorPage } from './pages/Simulator.tsx'
 
 const root = document.getElementById('root')
@@ -24,6 +26,7 @@ createRoot(root).render(
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<HubPage />} />
+          <Route path="shaker" element={<ShakerPage />} />
           <Route path="simulator" element={<SimulatorPage />} />
           <Route path="museum" element={<MuseumPage />} />
           <Route path="museum/:id" element={<ExhibitPage />} />

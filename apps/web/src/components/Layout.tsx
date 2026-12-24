@@ -32,6 +32,7 @@ export function Layout() {
           <NavLink to="/" end>Stations</NavLink>
           <NavLink to="/museum">Museum</NavLink>
           <NavLink to="/simulator">Simulator</NavLink>
+          <NavLink to="/shaker">Shaker</NavLink>
         </nav>
       </header>
       <main id="content" ref={main} tabIndex={-1}>
