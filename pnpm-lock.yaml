@@ -221,6 +221,9 @@ importers:
       '@cipherquake/bunker':
         specifier: workspace:*
         version: link:../../packages/bunker
+      '@cipherquake/quantum-lab':
+        specifier: workspace:*
+        version: link:../../packages/quantum-lab
       '@cipherquake/shaker':
         specifier: workspace:*
         version: link:../../packages/shaker
@@ -288,6 +291,8 @@ importers:
       '@webpqc/hqc':
         specifier: 0.2.0
         version: 0.2.0
+
+  packages/quantum-lab: {}
 
   packages/shaker:
     dependencies:
