@@ -2,16 +2,18 @@
 
 **Feel the quantum shock before it hits.**
 
-CipherQuake is a seismology lab for post-quantum cryptography (PQC). It will have four tools under one roof. Three are open.
+CipherQuake is a seismology lab for post-quantum cryptography (PQC). It has four tools under one roof.
 
 | Station | What it does | Status |
 | --- | --- | --- |
 | Museum | Explore real implementation bugs and trigger them safely | Open |
 | Simulator | Record an encrypted chat, jump to a Q-Day you choose, watch it get cracked, then try hybrid protection | Open |
 | Shaker | Plant bugs in crypto code and report which ones the tests miss | Open |
-| Bunker | A file vault that wraps keys under several unrelated kinds of maths | Coming soon |
+| Bunker | An experimental file vault that wraps one key with three different kinds of maths, and can drop one | Open, experimental |
 
 > **Toy parameters: not real security.** Everything in `packages/toy-engine` is deliberately tiny and breakable. Never use it to protect anything. The attacks work only against these toys. They are not tools for real keys, real parameter sizes or live systems.
+
+> **Bunker is EXPERIMENTAL: not independently reviewed.** It uses real algorithms from [established and less established libraries](packages/bunker/THREAT_MODEL.md#libraries). Don't use it for your only copy of anything.
 
 ## Run it
 
@@ -38,14 +40,15 @@ pnpm measure             # re-measure toy failure rates (about 30 seconds)
 ## How it fits together
 
 ```
-apps/web               Hub, Museum, Simulator and Shaker pages (Vite, React)
+apps/web               Hub and the pages for all four tools (Vite, React)
   src/seismo           The one needle: signal, recorder, status
   src/worker           Runs every demo and test off the main thread
   src/simulator        Chat, wiretap, attack and exposure arithmetic
+  src/bunker           The vault's own worker, separate from the toy engine
 packages/toy-engine    TOY-KEM, TOY-SIG, TOY-CURVE, seeded randomness
 packages/bug-library   One typed definition per bug, used by Museum and Shaker
 packages/shaker        The cipherquake shake command and its targets
-packages/bunker        Phase 4
+packages/bunker        The vault, its threat model and its file format
 ```
 
 The toy engine takes its fragile pieces as parameters (`KemParts`, `SigParts`): how to read a seed, round a bit, compare ciphertexts, unpack a mask, check a norm. A bug replaces one piece and leaves the rest alone.

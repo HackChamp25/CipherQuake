@@ -14,3 +14,7 @@ Claims we could not verify, or chose to leave out. Checked on 24 December 2026.
 - **When Q-Day will be.** We make no claim. The visitor picks the year.
 - **Crucible's test list.** We read the announcement and the harness in @noble/post-quantum, not Crucible's source. We have not run it.
 - **History of mutation testing.** The Shaker page calls it an old idea and gives no date or inventor.
+- **How cheap the new McEliece attacks are.** We rely on BSI's summary. The papers disagree and most are not peer-reviewed, so the site gives no cost figures.
+- **Library audits.** We rely on each library's README, plus the scope section of Cure53's 2022 hashing report. We did not read the other reports, and did not confirm the 2026 curves audit with Trail of Bits.
+- **When the HQC standard will appear.** NIST says work is under way. We give no date.
+- **Other HQC packages.** Several exist on npm. We did not evaluate them.

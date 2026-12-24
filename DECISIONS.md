@@ -65,3 +65,25 @@
 **The site's kill board is recorded, not live.** Browsers cannot run a test suite in a folder. A unit test repeats the runs and compares.
 
 **Node 22.18 is the minimum.** It is the first 22.x release that runs TypeScript files without a flag.
+
+## Phase 4: Bunker
+
+**HQC, not Classic McEliece.** Germany's BSI advised against Classic McEliece for new projects in September 2026, and liboqs 0.17.0 turned it off by default. The owner approved HQC through `@webpqc/hqc`, which is new and unaudited, after seeing the alternatives.
+
+**Exact versions, no ranges.** An update to a cryptography library should be a decision.
+
+**Dropping re-wraps the same file key.** The encrypted contents are copied unchanged. This is safe because a vault is never edited.
+
+**At least two algorithms always remain.** Any two include a post-quantum one.
+
+**The passphrase protects the key file, not the vault.** Otherwise a weak passphrase would undercut all three algorithms for anyone who stole only the vault.
+
+**scrypt, not Argon2id.** The Cure53 report on the hashing library discusses scrypt, and it runs in about a third of a second without WebAssembly, so the Content-Security-Policy stays strict.
+
+**New keys must be saved before sealing to them.** Otherwise it is easy to make a vault nobody can open.
+
+**The page suggests a random passphrase and shows it.** Hiding it would invite typos that lock people out.
+
+**Bunker has its own worker.** Real and toy cryptography never share a process, and leaving the page ends it.
+
+**The recorder label changes on this page.** "Toy parameters" would be false there.
