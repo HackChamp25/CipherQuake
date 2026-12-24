@@ -101,3 +101,15 @@
 **Estimates are shown as separate groups, not a trend line.** They assume different hardware, so joining them would suggest a forecast.
 
 **The credit shows a name, a handle and a link the owner chose.** No email address appears anywhere on the site.
+
+## Going public
+
+**Two beginner pages.** Start here is a path in order. Words is for looking things up. The nav drops Stations, because the wordmark already leads home.
+
+**One in-order guide on the site, a longer one in the repository.** `LEARN.md` goes deeper and works without running anything.
+
+**Four browser set-ups.** Chromium desktop and mobile, Firefox and WebKit. WebKit is the engine behind Safari, not Safari itself.
+
+**GitHub Actions are pinned to exact commits.** A tag can be moved, a commit cannot.
+
+**Dependency updates arrive monthly in one group,** except Bunker's cryptography libraries, which each get their own pull request.

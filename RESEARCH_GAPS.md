@@ -21,3 +21,4 @@ Claims we could not verify, or chose to leave out. Checked on 24 December 2026.
 - **Qubit estimates.** We checked each figure against the paper's abstract, not its full argument. Several are preprints. The list is a selection.
 - **The largest quantum computer today.** Trackers disagree, and count different things. The Epicentre shows two published experiments instead of naming a record holder.
 - **Cloudflare's 73%.** Taken from its 2026 Year in Review post. We did not check the underlying data. It covers human HTTPS connections to Cloudflare only.
+- **Safari itself.** We test WebKit, the engine behind it, not Safari on a Mac or iPhone. Moving between controls with Tab is tested in Chromium and Firefox only.

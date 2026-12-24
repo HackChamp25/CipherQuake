@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security problem in private
+    url: https://github.com/HackChamp25/CipherQuake/security/advisories/new
+    about: For flaws in Bunker, Shaker or the site. Please don't open a public issue.

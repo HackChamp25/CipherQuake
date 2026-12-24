@@ -1,0 +1,15 @@
+name: Report a mistake in the content
+description: Something on the site or in the docs is wrong, out of date or unclear
+title: 'Correction: '
+body:
+  - type: input
+    id: where
+    attributes: { label: Where is it?, description: A page address or a file name }
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes: { label: What does it say, and what should it say? }
+    validations: { required: true }
+  - type: textarea
+    id: source
+    attributes: { label: Source, description: A link we can check. Leave it empty if the text is only unclear. }

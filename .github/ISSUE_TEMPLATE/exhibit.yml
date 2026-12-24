@@ -1,0 +1,27 @@
+name: Suggest a Museum exhibit
+description: A real post-quantum implementation bug that people could learn from
+title: 'Exhibit: '
+body:
+  - type: markdown
+    attributes:
+      value: Only bugs that are already public, please. If you found a new one, tell the library's maintainers in private first.
+  - type: input
+    id: bug
+    attributes: { label: What is it called, and which project had it? }
+    validations: { required: true }
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Links to the advisory, the CVE record, the fix, or a write-up by the people who found it.
+    validations: { required: true }
+  - type: textarea
+    id: lesson
+    attributes: { label: What went wrong, and what does it teach? }
+    validations: { required: true }
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Help
+      options:
+        - label: I would like to build this exhibit

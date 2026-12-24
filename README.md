@@ -1,10 +1,14 @@
 # CipherQuake
 
+[![CI](https://github.com/HackChamp25/CipherQuake/actions/workflows/ci.yml/badge.svg)](https://github.com/HackChamp25/CipherQuake/actions/workflows/ci.yml)
+
 **Feel the quantum shock before it hits.**
 
-CipherQuake is a seismology lab for post-quantum cryptography (PQC). It has five tools under one roof.
+A future quantum computer could break the way we agree on secret keys online. Replacements exist, but new code has bugs. CipherQuake is a hands-on lab where you can see both problems for yourself, safely, in your browser.
 
-New to cryptography? Start with [LEARN.md](LEARN.md).
+![The CipherQuake home page: a chart recorder with a live trace, under the headline "Feel the quantum shock before it hits"](docs/home.png)
+
+New to all this? Open **Start here** on the site for seven short lessons, or read [LEARN.md](LEARN.md). **Words** on the site explains the jargon.
 
 | Station | What it does | Status |
 | --- | --- | --- |
@@ -18,11 +22,15 @@ New to cryptography? Start with [LEARN.md](LEARN.md).
 
 > **Bunker is EXPERIMENTAL: not independently reviewed.** It uses real algorithms from [established and less established libraries](packages/bunker/THREAT_MODEL.md#libraries). Don't use it for your only copy of anything.
 
+![Shor's algorithm running in the Epicentre: evenly spaced spikes, the reading, and the two prime factors](docs/epicentre.png)
+
 ## Run it
 
 You need Node 22.18 or later and pnpm 12 (`npm install -g pnpm`, or put `corepack` in front of each command).
 
 ```sh
+git clone https://github.com/HackChamp25/CipherQuake.git
+cd CipherQuake
 pnpm install
 pnpm dev                 # development server
 
@@ -32,7 +40,7 @@ pnpm test                # unit tests
 pnpm build               # static site in apps/web/dist
 pnpm preview             # serve the build
 
-pnpm --filter @cipherquake/web exec playwright install chromium   # once
+pnpm --filter @cipherquake/web exec playwright install chromium firefox webkit   # once
 pnpm build && pnpm e2e   # browser tests, run against the build
 pnpm shake <config>      # plant bugs and test the tests, see packages/shaker
 pnpm measure             # re-measure toy failure rates (about 30 seconds)
@@ -47,6 +55,7 @@ apps/web               Hub and the pages for all five tools (Vite, React)
   src/seismo           The one needle: signal, recorder, status
   src/worker           Runs every demo and test off the main thread
   src/simulator        Chat, wiretap, attack and exposure arithmetic
+  src/words.ts         The plain-language dictionary
   src/bunker           The vault's own worker, separate from the toy engine
 packages/toy-engine    TOY-KEM, TOY-SIG, TOY-CURVE, seeded randomness
 packages/quantum-lab   Simulated qubits, Shor's algorithm, TOY-RSA
@@ -65,33 +74,15 @@ The needle moves only when something happens: a demo step, a test result, a chan
 
 There is no backend, no analytics and no request to another server while the site runs. Fonts are self-hosted, and the build adds a strict Content-Security-Policy. Source links go to outside sites, but only when you click them.
 
-## Update the figures
+## Help keep it current
 
-The qubit estimates and the Cloudflare share are written into `apps/web/src/pages/Epicentre.tsx`, each with its source. The site never fetches them live. Check the source before changing a number, and update the date in the note under the list.
+This project is built in the open, and the field moves quickly. New bugs, better estimates and clearer explanations are all welcome. [CONTRIBUTING.md](CONTRIBUTING.md) explains how to add an exhibit, update a figure or define a word.
 
-The "built by" credit is in `apps/web/src/components/Credit.tsx`.
+- [Suggest an exhibit, correct a mistake or report a bug](https://github.com/HackChamp25/CipherQuake/issues/new/choose)
+- [Report a security problem in private](SECURITY.md)
+- [Why things are built this way](DECISIONS.md)
+- [What we could not verify](RESEARCH_GAPS.md)
 
-## Add an exhibit
+## Credits
 
-1. Create `packages/bug-library/src/bugs/<id>.ts` exporting a `BugEntry`. The type lists everything it needs.
-2. If the bug lives somewhere the engine cannot swap yet, add a piece to `KemParts` or `SigParts`.
-3. Write the demo so it computes its result. It must succeed on the broken version and fail on the correct one, for any seed.
-4. Provide at least two tests that catch the bug and two plausible ones that miss it, each with an explanation.
-5. Give every paragraph of history a source. If you cannot verify something, leave it out and note it in `RESEARCH_GAPS.md`.
-6. Write original snippets. Do not paste from the affected project.
-7. Add the entry to `src/index.ts` and create `test/<id>.test.ts` with the one-line `exhibitSuite('<id>')` call.
-
-The route, catalogue entry, static page and browser tests follow automatically.
-
-## Prior work
-
-CipherQuake builds on ideas other people had first:
-
-- [KyberSlash](https://kyberslash.cr.yp.to/) by Bernstein, Bhargavan, Bhasin, Chattopadhyay, Chia, Kannwischer, Kiefer, Paiva, Ravi and Tamvada.
-- [Exploiting ML-DSA bugs](https://cr.yp.to/papers/mldsa-20260601.pdf) by D. J. Bernstein, which explains how such bugs pass common tests.
-- [Crucible](https://www.symbolic.software/blog/2026-03-23-crucible/) by Symbolic Software, a conformance suite built from bug classes found in real audits.
-- [arXiv 2611.25339](https://arxiv.org/abs/2611.25339) by Park, Kim, Kim, Cho and Cha, which uses mutants to measure what tests and reviews miss in PQC hardware.
-
-## Licence
-
-MIT. Fonts (Sofia Sans, B612, Fira Mono) are under the SIL Open Font License 1.1.
+Built by [Akash Joshi, @HackChamp](https://akashjoshi.vercel.app/), with Claude Code. Each exhibit credits the researchers who found the bug. Released under the [MIT licence](LICENSE).
