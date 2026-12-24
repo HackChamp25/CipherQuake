@@ -4,6 +4,8 @@
 
 CipherQuake is a seismology lab for post-quantum cryptography (PQC). It has four tools under one roof.
 
+New to cryptography? Start with [LEARN.md](LEARN.md).
+
 | Station | What it does | Status |
 | --- | --- | --- |
 | Museum | Explore real implementation bugs and trigger them safely | Open |
