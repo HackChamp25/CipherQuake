@@ -32,4 +32,16 @@
 
 **Fonts: Sofia Sans Extra Condensed, B612, Fira Mono.** B612 was designed for aircraft cockpits. Its monospace sibling was dropped because its parentheses look like square brackets in code.
 
-**TOY-CURVE is built and tested but not used on the site yet.** It is for Phase 2.
+## Phase 2: Simulator
+
+**Eve's code receives only the tape.** The attack function takes public points, the lattice handshake and ciphertexts. No secret is in its input type.
+
+**A classical search stands in for Shor's algorithm.** Baby-step giant-step really recovers the toy private number. The page says it is a stand-in and would be hopeless against a real curve.
+
+**In hybrid mode Eve attacks only the curve.** She tries three obvious shortcuts around the lattice secret and fails. This does not prove the toy lattice strong: its 32-bit messages can be brute-forced, and the page says so.
+
+**The hybrid key hashes both secrets with the whole handshake.** This follows the idea in NIST SP 800-227, section 4.6. It is a toy, not an approved combiner.
+
+**Keys are the same on every visit.** A fixed seed lets the hybrid replay reuse the same curve keys, so only the protection changes.
+
+**Q-Day starts at 15 years, the middle of the slider.** It is not a forecast, and the page says so. Migration is assumed to start this year.

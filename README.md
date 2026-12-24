@@ -2,12 +2,12 @@
 
 **Feel the quantum shock before it hits.**
 
-CipherQuake is a seismology lab for post-quantum cryptography (PQC). It will have four tools under one roof. One is open.
+CipherQuake is a seismology lab for post-quantum cryptography (PQC). It will have four tools under one roof. Two are open.
 
 | Station | What it does | Status |
 | --- | --- | --- |
 | Museum | Explore real implementation bugs and trigger them safely | Open |
-| Simulator | Record an encrypted chat, jump to Q-Day, watch it get cracked, then try hybrid protection | Coming soon |
+| Simulator | Record an encrypted chat, jump to a Q-Day you choose, watch it get cracked, then try hybrid protection | Open |
 | Shaker | Plant bugs in crypto code and report which ones the tests miss | Coming soon |
 | Bunker | A file vault that wraps keys under several unrelated kinds of maths | Coming soon |
 
@@ -37,9 +37,10 @@ pnpm measure             # re-measure toy failure rates (about 30 seconds)
 ## How it fits together
 
 ```
-apps/web               Hub and Museum (Vite, React)
+apps/web               Hub, Museum and Simulator (Vite, React)
   src/seismo           The one needle: signal, recorder, status
   src/worker           Runs every demo and test off the main thread
+  src/simulator        Chat, wiretap, attack and exposure arithmetic
 packages/toy-engine    TOY-KEM, TOY-SIG, TOY-CURVE, seeded randomness
 packages/bug-library   One typed definition per bug, used by Museum and (later) Shaker
 packages/shaker        Phase 3
@@ -50,7 +51,7 @@ The toy engine takes its fragile pieces as parameters (`KemParts`, `SigParts`): 
 
 Each bug is also described as a one-place source edit (`find` and `replace`). A unit test applies that edit to a copy of the engine and checks that it behaves like the version in the Museum, so the Shaker can reuse it.
 
-The needle moves only when something happens: a demo step, a test result, the button on the hub. The background hum is decorative.
+The needle moves only when something happens: a demo step, a test result, a change in your exposure plan, the button on the hub. The background hum is decorative.
 
 There is no backend, no analytics and no request to another server while the site runs. Fonts are self-hosted, and the build adds a strict Content-Security-Policy. Source links go to outside sites, but only when you click them.
 
