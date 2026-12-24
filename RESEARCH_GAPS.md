@@ -10,6 +10,7 @@ Claims we could not verify, or chose to leave out. Checked on 24 December 2026.
 - **Who maintains libcrux.** Sources use both “Cryspen” and “CE Labs”. The exhibit only says “libcrux”.
 - **The scope of libcrux's verification.** The statement that the affected code was outside the verified part comes from Symbolic Software, the reporter, which is openly critical of the project. We did not check the build files ourselves.
 - **wolfSSL CVE-2026-6330.** The record lists versions 5.7.4 to 5.9.1 as affected and the vendor lists the fix in 5.9.2. We did not test either version.
-- **arXiv 2611.25339.** We read the abstract, not the full paper. Read it in full before Phase 3.
 - **Mosca's own paper.** ePrint refused the PDF of 2015/1075, so we read only the abstract. The Simulator cites NIST IR 8547, which states the inequality in full.
 - **When Q-Day will be.** We make no claim. The visitor picks the year.
+- **Crucible's test list.** We read the announcement and the harness in @noble/post-quantum, not Crucible's source. We have not run it.
+- **History of mutation testing.** The Shaker page calls it an old idea and gives no date or inventor.

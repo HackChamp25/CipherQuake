@@ -45,3 +45,23 @@
 **Keys are the same on every visit.** A fixed seed lets the hybrid replay reuse the same curve keys, so only the protection changes.
 
 **Q-Day starts at 15 years, the middle of the slider.** It is not a forecast, and the page says so. Migration is assumed to start this year.
+
+## Phase 3: Shaker
+
+**The real library is @noble/post-quantum.** It is MIT licensed, runs in Node with no compiler, and has a strong test suite. The other candidate needed Deno and a much larger download.
+
+**The adapter ships without the library or its results.** The user downloads the library. Publishing how a named project's tests scored is the owner's decision, so the site shows only the toy engine.
+
+**Only killed and survived count in the score.** Timeouts and build failures are unclear, and possibly equivalent mutants are not the tests' fault.
+
+**"Possibly equivalent" is a claim by the mutation's author, with a reason.** Shaker cannot prove equivalence. The label applies only if the mutant survives.
+
+**One copy per worker, reused.** A fresh copy per mutant would be cleaner but slow. Instead the edit is undone each time and the unmodified code must pass again at the end.
+
+**Exit code 1 only for survivors.** Timeouts and build failures are shown but do not fail the run.
+
+**Exhibit links in the HTML report point to a local server by default.** The site is not published. `--museum` changes the address.
+
+**The site's kill board is recorded, not live.** Browsers cannot run a test suite in a folder. A unit test repeats the runs and compares.
+
+**Node 22.18 is the minimum.** It is the first 22.x release that runs TypeScript files without a flag.

@@ -2,20 +2,20 @@
 
 **Feel the quantum shock before it hits.**
 
-CipherQuake is a seismology lab for post-quantum cryptography (PQC). It will have four tools under one roof. Two are open.
+CipherQuake is a seismology lab for post-quantum cryptography (PQC). It will have four tools under one roof. Three are open.
 
 | Station | What it does | Status |
 | --- | --- | --- |
 | Museum | Explore real implementation bugs and trigger them safely | Open |
 | Simulator | Record an encrypted chat, jump to a Q-Day you choose, watch it get cracked, then try hybrid protection | Open |
-| Shaker | Plant bugs in crypto code and report which ones the tests miss | Coming soon |
+| Shaker | Plant bugs in crypto code and report which ones the tests miss | Open |
 | Bunker | A file vault that wraps keys under several unrelated kinds of maths | Coming soon |
 
 > **Toy parameters: not real security.** Everything in `packages/toy-engine` is deliberately tiny and breakable. Never use it to protect anything. The attacks work only against these toys. They are not tools for real keys, real parameter sizes or live systems.
 
 ## Run it
 
-You need Node 22 or later and pnpm 12 (`npm install -g pnpm`, or put `corepack` in front of each command).
+You need Node 22.18 or later and pnpm 12 (`npm install -g pnpm`, or put `corepack` in front of each command).
 
 ```sh
 pnpm install
@@ -29,6 +29,7 @@ pnpm preview             # serve the build
 
 pnpm --filter @cipherquake/web exec playwright install chromium   # once
 pnpm build && pnpm e2e   # browser tests, run against the build
+pnpm shake <config>      # plant bugs and test the tests, see packages/shaker
 pnpm measure             # re-measure toy failure rates (about 30 seconds)
 ```
 
@@ -37,19 +38,21 @@ pnpm measure             # re-measure toy failure rates (about 30 seconds)
 ## How it fits together
 
 ```
-apps/web               Hub, Museum and Simulator (Vite, React)
+apps/web               Hub, Museum, Simulator and Shaker pages (Vite, React)
   src/seismo           The one needle: signal, recorder, status
   src/worker           Runs every demo and test off the main thread
   src/simulator        Chat, wiretap, attack and exposure arithmetic
 packages/toy-engine    TOY-KEM, TOY-SIG, TOY-CURVE, seeded randomness
-packages/bug-library   One typed definition per bug, used by Museum and (later) Shaker
-packages/shaker        Phase 3
+packages/bug-library   One typed definition per bug, used by Museum and Shaker
+packages/shaker        The cipherquake shake command and its targets
 packages/bunker        Phase 4
 ```
 
 The toy engine takes its fragile pieces as parameters (`KemParts`, `SigParts`): how to read a seed, round a bit, compare ciphertexts, unpack a mask, check a norm. A bug replaces one piece and leaves the rest alone.
 
 Each bug is also described as a one-place source edit (`find` and `replace`). A unit test applies that edit to a copy of the engine and checks that it behaves like the version in the Museum, so the Shaker can reuse it.
+
+The Shaker page shows results recorded from real runs. After changing the toy engine, its Shaker tests or a mutation, refresh them with `node packages/shaker/scripts/record-toy-results.ts`. A unit test fails if you forget.
 
 The needle moves only when something happens: a demo step, a test result, a change in your exposure plan, the button on the hub. The background hum is decorative.
 
