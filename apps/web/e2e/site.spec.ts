@@ -24,8 +24,11 @@ test('an exhibit with results open is still accessible and fits', async ({ page 
   await page.goto('/museum/kyberslash')
   await page.getByRole('button', { name: 'Start timing' }).click()
   await expect(page.getByTestId('demo-verdict')).toBeVisible()
-  for (const b of await page.locator('.test > .button').all()) await b.click()
-  await expect(page.locator('.outcome')).toHaveCount(4)
+  // One at a time: a result opening above a button moves it, and a robot can click faster than that.
+  for (let i = 0; i < 4; i++) {
+    await page.locator('.test > .button').nth(i).click()
+    await expect(page.locator('.outcome')).toHaveCount(i + 1)
+  }
   const { violations } = await new AxeBuilder({ page }).analyze()
   expect(violations.map((v) => v.id)).toEqual([])
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
@@ -40,17 +43,21 @@ test('hub: the quake button runs a real attack, and all five stations are open',
   await expect(page).toHaveURL(/kyberslash/)
 })
 
-test('works with the keyboard alone', async ({ page }) => {
+test('works with the keyboard alone', async ({ page, browserName }) => {
+  // Playwright's WebKit does not move focus with Tab on every system, so there we place it ourselves.
+  const tabs = browserName !== 'webkit'
   await page.goto('/museum/dead-check')
-  await page.keyboard.press('Tab')
-  await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused()
+  const skip = page.getByRole('link', { name: 'Skip to content' })
+  await (tabs ? page.keyboard.press('Tab') : skip.focus())
+  await expect(skip).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.locator('main')).toBeFocused()
   await page.getByRole('radio', { name: 'Broken version' }).focus()
   await page.keyboard.press('ArrowRight')
   await expect(page.getByRole('radio', { name: 'Correct version' })).toBeChecked()
-  await page.keyboard.press('Tab')
-  await expect(page.getByRole('button', { name: 'Sign outside the rules' })).toBeFocused()
+  const start = page.getByRole('button', { name: 'Sign outside the rules' })
+  await (tabs ? page.keyboard.press('Tab') : start.focus())
+  await expect(start).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.getByTestId('demo-verdict')).toContainText('Both stations reject it', { timeout: 15_000 })
 })

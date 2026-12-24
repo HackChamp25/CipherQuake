@@ -32,7 +32,7 @@ export function HeroCopy() {
         A seismology lab for cryptography. Trigger real post-quantum bugs in miniature, and watch the needle.
       </p>
       <div className="hero-actions">
-        <Link to="/museum" className="button button-ink">Visit the Museum</Link>
+        <Link to="/start" className="button button-ink">Start here</Link>
         <button type="button" className="button button-paper" onClick={() => void trigger()} disabled={busy}>
           Trigger a quake
         </button>

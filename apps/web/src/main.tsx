@@ -9,11 +9,14 @@ import './styles/simulator.css'
 import './styles/shaker.css'
 import './styles/bunker.css'
 import './styles/epicentre.css'
+import './styles/learn.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { Layout } from './components/Layout.tsx'
 import { BunkerPage } from './pages/Bunker.tsx'
+import { StartPage } from './pages/Start.tsx'
+import { WordsPage } from './pages/Words.tsx'
 import { EpicentrePage } from './pages/Epicentre.tsx'
 import { ExhibitPage } from './pages/Exhibit.tsx'
 import { HubPage } from './pages/Hub.tsx'
@@ -30,6 +33,8 @@ createRoot(root).render(
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<HubPage />} />
+          <Route path="start" element={<StartPage />} />
+          <Route path="words" element={<WordsPage />} />
           <Route path="epicentre" element={<EpicentrePage />} />
           <Route path="bunker" element={<BunkerPage />} />
           <Route path="shaker" element={<ShakerPage />} />

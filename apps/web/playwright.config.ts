@@ -3,7 +3,9 @@ import { defineConfig, devices } from '@playwright/test'
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
-  workers: 6,
+  // Firefox and WebKit are slower when several browsers share the machine.
+  timeout: 60_000,
+  workers: process.env['CI'] ? 3 : 6,
   forbidOnly: Boolean(process.env['CI']),
   reporter: 'list',
   expect: { timeout: 15_000 },
@@ -12,6 +14,8 @@ export default defineConfig({
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
   ],
   // Tests run against the production build: `pnpm build` first.
   webServer: { command: 'npx vite preview --port 4173 --strictPort', port: 4173, reuseExistingServer: false },

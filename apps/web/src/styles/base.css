@@ -56,6 +56,7 @@ main:focus { outline: none; }
 
 .site-footer { padding: 2.5rem var(--gutter); border-top: 1px solid var(--seam); color: var(--light-soft); font-size: 0.9rem; }
 .site-footer p { max-width: 75ch; }
+.site-footer p + p { padding-top: 0.6rem; }
 
 /* Buttons */
 .button { display: inline-block; font: 700 1rem/1.2 var(--text); padding: 0.8rem 1.2rem; border: 2px solid transparent; border-radius: 3px; cursor: pointer; text-decoration: none; text-align: center; }
@@ -83,7 +84,7 @@ main:focus { outline: none; }
 .lamp-quake { background: var(--coral); border-color: var(--coral); border-radius: 0; }
 .toy-label { border: 1px solid var(--lamp); color: var(--lamp); padding: 0 0.6rem; border-radius: 2px; white-space: nowrap; }
 
-@media (max-width: 72rem) {
+@media (max-width: 80rem) {
   .site-header { flex-wrap: wrap; gap: 0.3rem 1rem; }
   .site-header nav { order: 1; flex-basis: 100%; flex-wrap: wrap; gap: 0 1.3rem; }
   .credit { margin-left: 0; }
