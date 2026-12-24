@@ -1,6 +1,6 @@
 # Bunker file formats, version 1
 
-Status: **draft for approval. No code exists yet.** Read [THREAT_MODEL.md](THREAT_MODEL.md) first.
+Status: **fixed.** The files in `test/fixtures/v1` must open forever. Read [THREAT_MODEL.md](THREAT_MODEL.md) first.
 
 ## Conventions
 
@@ -108,7 +108,7 @@ for each file:  u16 name length || name in UTF-8 || u64 size || bytes
 
 Names are hidden inside the body. A reader rejects empty or duplicate names, path separators, control characters, `.` and `..`. Nothing is compressed. Folders and dates are not stored.
 
-Version 1 limits a vault to 256 MiB of contents and 10,000 files, because everything is held in memory.
+Version 1 limits a vault to 256 MiB of contents, including this table, and 10,000 files, because everything is held in memory.
 
 ## Operations
 
@@ -126,12 +126,16 @@ Version 1 limits a vault to 256 MiB of contents and 10,000 files, because everyt
 
 Reusing the file key is safe here because a vault is never edited: the same key and nonce only ever cover the same contents. Changing the contents means making a new vault with a new file key.
 
-## Planned tests
+## Tests
 
-- Official HQC v5.1 vectors, and ML-KEM and X25519 checked against Node's built-in crypto.
+`packages/bunker/test` covers:
+
+- The first five official HQC-5 v5.1 vectors, and ML-KEM and X25519 against Node's built-in crypto.
 - Fixed example files, so an accidental format change fails the tests.
-- Every header byte, and sampled body bytes, changed one at a time: opening must fail.
-- Truncated, extended and hostile files, including oversized lengths and bad names.
-- Each algorithm's secret replaced in turn: the vault must not open, which shows that every secret matters.
+- One changed bit in each small field, and in samples across the long ones: opening must fail.
+- Truncated, extended and hostile files, including false lengths and bad names.
+- Each algorithm's private seed replaced in turn: the vault must not open.
 - Every drop, checking that the body is unchanged and the old vault still opens.
-- Lost passphrase, wrong key file and swapped address.
+- Wrong passphrase, wrong key file and swapped address.
+
+They do not test timing, memory or randomness quality.

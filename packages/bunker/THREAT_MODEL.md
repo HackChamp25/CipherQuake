@@ -1,6 +1,6 @@
 # Bunker threat model
 
-Status: **draft for approval. No code exists yet.** Sources checked on 24 December 2026.
+Status: **version 1, built.** Sources checked on 24 December 2026.
 
 > **EXPERIMENTAL: not independently reviewed. Don't use it for your only copy of anything.**
 
@@ -91,7 +91,7 @@ BSI says HQC is not affected by those results.
 
 ## Libraries
 
-All would be pinned to exact versions, with no other dependencies.
+All are pinned to exact versions, with no other dependencies.
 
 | Library | Used for | Maintenance | Independent audit |
 |---|---|---|---|
@@ -101,9 +101,9 @@ All would be pinned to exact versions, with no other dependencies.
 | `@noble/ciphers` 2.5.0 | XChaCha20-Poly1305 | Active, December 2026 release | Cure53, September 2024, at 1.0.0, scope "everything" (per its README) |
 | `@noble/hashes` 2.5.1 | SHA-3, scrypt | Active, December 2026 release | Cure53, January 2022, at 1.0.0. Its report discusses scrypt |
 
-Every audit predates the version we would use. **`@webpqc/hqc` is the weakest link, and "established" is a stretch for it.** The design limits the damage: if its output were worthless, ML-KEM and X25519 would still protect the vault. It would not limit malicious code in the package, which could read everything in the page. The other libraries carry that risk too.
+Every audit predates the version we use. **`@webpqc/hqc` is the weakest link, and "established" is a stretch for it.** The design limits the damage: if its output were worthless, ML-KEM and X25519 would still protect the vault. It would not limit malicious code in the package, which could read everything in the page. The other libraries carry that risk too.
 
-What we checked: with the 300 official test vectors from the HQC reference repository (100 for each size), it gave the right public key and shared secret every time. After one bit of each ciphertext was changed, it gave a different secret every time. This does not test side channels.
+What we checked: with the 300 official test vectors from the HQC reference repository (100 for each size), it gave the right public key and shared secret every time. After one bit of each ciphertext was changed, it gave a different secret every time. This does not test side channels. We also read its source, apart from the unrolled Keccak rounds, which we skimmed. We saw no network access or dynamic code, randomness from `crypto.getRandomValues`, and a tamper check that does not branch on its result. That was a sanity check, not an audit.
 
 Alternatives considered:
 

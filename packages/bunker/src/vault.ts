@@ -1,6 +1,7 @@
 import { xchacha20poly1305 } from '@noble/ciphers/chacha.js'
 import { sha3_256 } from '@noble/hashes/sha3.js'
-import { ALGORITHMS, ALL, inSuite, isSuite, type AlgorithmId } from './algorithms.ts'
+import type { AlgorithmId } from './about.ts'
+import { ALGORITHMS, ALL, inSuite, isSuite } from './algorithms.ts'
 import { ascii, BunkerError, framed, join, random, Reader, same, uint } from './bytes.ts'
 import { MAX_BYTES, pack, unpack, type StoredFile } from './contents.ts'
 import type { Address, Keys } from './keys.ts'

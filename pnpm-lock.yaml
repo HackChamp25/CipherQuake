@@ -218,6 +218,9 @@ importers:
       '@cipherquake/bug-library':
         specifier: workspace:*
         version: link:../../packages/bug-library
+      '@cipherquake/bunker':
+        specifier: workspace:*
+        version: link:../../packages/bunker
       '@cipherquake/shaker':
         specifier: workspace:*
         version: link:../../packages/shaker

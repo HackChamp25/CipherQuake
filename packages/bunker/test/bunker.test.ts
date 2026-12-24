@@ -119,6 +119,11 @@ describe('seal and open', () => {
     expect(await problemOf(async () => open(vault, await unlock(other.keyFile, PASS)))).toBe('wrong-key-file')
   })
 
+  it('gives every key file its own salt and nonce, even for the same passphrase', async () => {
+    const other = (await makeKeys(PASS)).keyFile
+    for (const [from, to] of [[44, 76], [76, 100]] as const) expect(other.subarray(from, to)).not.toEqual(keyFile.subarray(from, to))
+  })
+
   it('accepts a passphrase typed with a different Unicode form', async () => {
     const made = await makeKeys('caf\u00e9 au lait, deux')
     expect((await unlock(made.keyFile, 'cafe\u0301 au lait, deux')).keyId).toEqual(made.keyId)

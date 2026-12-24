@@ -1,7 +1,8 @@
 import { xchacha20poly1305 } from '@noble/ciphers/chacha.js'
 import { scrypt } from '@noble/hashes/scrypt.js'
 import { sha3_256 } from '@noble/hashes/sha3.js'
-import { ALGORITHMS, ALL, type AlgorithmId } from './algorithms.ts'
+import { MIN_PASSPHRASE, type AlgorithmId } from './about.ts'
+import { ALGORITHMS, ALL } from './algorithms.ts'
 import { ascii, BunkerError, framed, join, random, Reader, same } from './bytes.ts'
 
 type PerAlgorithm = Record<AlgorithmId, Uint8Array>
@@ -11,7 +12,6 @@ export interface Keys extends Address { seeds: PerAlgorithm }
 const ADDRESS_MAGIC = ascii('CQBADDR1')
 const KEY_MAGIC = ascii('CQBKEYS1')
 const PREFIX = new Uint8Array([1, ALL, 0, 0])
-export const MIN_PASSPHRASE = 12
 
 const keyIdOf = (publicKeys: PerAlgorithm): Uint8Array =>
   sha3_256(join(framed(ascii('cipherquake-bunker/v1/key-id')), ...ALGORITHMS.map((a) => framed(publicKeys[a.id]))))
@@ -28,13 +28,6 @@ async function derive(seeds: PerAlgorithm): Promise<Keys> {
 
 const stretch = (passphrase: string, salt: Uint8Array): Uint8Array =>
   scrypt(ascii(passphrase.normalize('NFKC')), salt, { N: 2 ** 17, r: 8, p: 1, dkLen: 32 })
-
-/** 125 random bits, without look-alike characters. */
-export function suggestPassphrase(): string {
-  const letters = 'abcdefghjkmnpqrstvwxyz0123456789'
-  const picked = Array.from(random(25), (b) => letters[b & 31])
-  return [0, 5, 10, 15, 20].map((i) => picked.slice(i, i + 5).join('')).join('-')
-}
 
 export async function makeKeys(passphrase: string): Promise<{ address: Uint8Array; keyFile: Uint8Array; keyId: Uint8Array }> {
   if ([...passphrase.normalize('NFKC')].length < MIN_PASSPHRASE) {
