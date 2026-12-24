@@ -33,15 +33,16 @@ export function Layout() {
           <NavLink to="/museum">Museum</NavLink>
           <NavLink to="/simulator">Simulator</NavLink>
           <NavLink to="/shaker">Shaker</NavLink>
+          <NavLink to="/bunker">Bunker</NavLink>
         </nav>
       </header>
       <main id="content" ref={main} tabIndex={-1}>
-        <Recorder tall={path === '/'}>{path === '/' && <HeroCopy />}</Recorder>
+        <Recorder tall={path === '/'} label={path === '/bunker' ? 'Experimental: not reviewed' : 'Toy parameters: not real security'}>{path === '/' && <HeroCopy />}</Recorder>
         <Outlet />
       </main>
       <footer className="site-footer">
         <p>CipherQuake is open source under the MIT licence. It has no accounts, no tracking and no server.</p>
-        <p>Every attack here runs in your browser against small teaching versions of the algorithms. None of it works on real keys.</p>
+        <p>Every attack here runs in your browser against small teaching versions of the algorithms. None of it works on real keys. The Bunker is the only tool that uses real ones.</p>
       </footer>
     </>
   )

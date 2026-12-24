@@ -1,0 +1,61 @@
+.bunker > section { padding-top: clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+.experimental { max-width: 62ch; padding: 0.9rem 1.2rem; background: var(--lamp); color: var(--ink); }
+.bunker > .layers { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2rem clamp(1.5rem, 5vw, 4.5rem); align-items: center; }
+
+/* A cutting through the ground: three layers, one small chamber. */
+.strata { color: var(--light); }
+.strata figcaption { font-weight: 700; padding-bottom: 0.6rem; }
+.layer { position: relative; min-height: 5.6rem; display: flex; align-items: center; padding: 0.8rem 1.2rem; overflow: hidden; }
+.layer svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.layer path { fill: none; stroke-width: 1.5; }
+.layer p { position: relative; padding: 0.25rem 0.7rem; }
+.layer strong { font: 800 1.7rem/1 var(--display); padding-right: 0.4rem; }
+.layer-ml-kem { background: #2c5c66; }
+.layer-ml-kem p { background: #2c5c66; }
+.layer-ml-kem path { stroke: #6f9ea6; }
+.layer-hqc { background: var(--paper); color: var(--ink); clip-path: polygon(0 0, 22% 7%, 47% 1%, 71% 8%, 100% 2%, 100% 100%, 0 100%); margin-top: -0.5rem; }
+.layer-hqc p { background: var(--paper); }
+.layer-hqc path { stroke: #86a696; stroke-width: 3; }
+.layer-x25519 { background: #14243f; }
+.layer-x25519 p { background: #14243f; }
+.layer-x25519 path { stroke: #5c7399; }
+.layer-gone { border: 2px dashed var(--coral); }
+.layer-gone strong { text-decoration: line-through; }
+.chamber { width: fit-content; margin: 0 auto; padding: 0.9rem 1.6rem; background: var(--lamp); color: var(--ink); font-weight: 700; border-radius: 0 0 1.6rem 1.6rem; }
+
+.work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.4rem; max-width: 44rem; }
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+.field > label:first-child { font-weight: 700; }
+.text-input { width: 100%; font: 400 1rem/1.4 var(--mono); color: var(--ink); background: var(--paper); border: 2px solid var(--seam); border-radius: 3px; padding: 0.7rem 0.8rem; }
+.text-input:disabled { opacity: 1; background: var(--paper-grid); }
+.field input[type='file'] { width: 100%; font: inherit; padding: 0.5rem; border: 1px solid var(--seam); border-radius: 3px; background: var(--enamel); }
+.field input::file-selector-button { font: 700 0.95rem/1.2 var(--text); margin-right: 1rem; padding: 0.6rem 1rem; color: var(--light); background: var(--enamel-raised); border: 1px solid var(--seam); border-radius: 3px; cursor: pointer; }
+.tick { display: flex; align-items: center; gap: 0.6rem; width: fit-content; padding: 0.3rem 0; cursor: pointer; }
+.tick input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--lamp); }
+.fingerprint { font: 400 0.9rem/1.6 var(--mono); }
+.fingerprint span { display: inline-block; padding-right: 0.7em; }
+.files li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1.5rem; padding: 0.7rem 0; border-top: 1px solid var(--seam); overflow-wrap: anywhere; }
+
+.drop { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 2rem clamp(1.5rem, 5vw, 4.5rem); align-items: start; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--seam); }
+.drop-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+.drop-title { font: 800 2.4rem/1 var(--display); }
+.drop-choice { border: 0; min-width: 0; }
+.drop-choice legend { padding: 0 0 0.3rem; font-weight: 700; }
+
+.limits { display: grid; gap: 0.9rem; max-width: 70ch; }
+.limits li { padding-top: 0.9rem; border-top: 1px solid var(--seam); }
+.table-scroll { overflow-x: auto; }
+.bunker .libraries { max-width: 60rem; }
+.libraries th, .libraries td { vertical-align: top; }
+
+@media (max-width: 52rem) {
+  .bunker > .layers, .drop { grid-template-columns: minmax(0, 1fr); }
+  .drop .strata { order: -1; }
+  .libraries thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .libraries tr, .libraries tbody th, .libraries td { display: block; }
+  .libraries tbody th { padding-bottom: 0.1rem; }
+  .libraries td { padding: 0.1rem 0; border: 0; }
+  .libraries td:last-child { padding-bottom: 0.8rem; }
+  .libraries td:nth-child(2)::before { content: 'Used for: '; }
+  .libraries td:nth-child(3)::before { content: 'Independent audit: '; }
+}

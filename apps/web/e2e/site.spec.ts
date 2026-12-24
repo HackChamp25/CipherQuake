@@ -8,8 +8,12 @@ for (const { path, title } of pages) {
     await page.goto(path)
     await expect(page).toHaveTitle(title)
     await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
-    expect(overflow).toBeLessThanOrEqual(0)
+    const overflow = () => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+    expect(await overflow()).toBeLessThanOrEqual(0)
+    const size = page.viewportSize()!
+    await page.setViewportSize({ width: 360, height: 740 })
+    expect(await overflow(), 'fits a 360 px phone').toBeLessThanOrEqual(0)
+    await page.setViewportSize(size)
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(' ')).join(', ')}`)).toEqual([])
   })
@@ -27,9 +31,9 @@ test('an exhibit with results open is still accessible and fits', async ({ page 
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
 })
 
-test('hub: the quake button runs a real attack, unbuilt tools say so', async ({ page }) => {
+test('hub: the quake button runs a real attack, and all four stations are open', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByText('Coming soon')).toHaveCount(1)
+  await expect(page.locator('.station').getByRole('link')).toHaveCount(4)
   await page.getByRole('button', { name: 'Trigger a quake' }).click()
   await expect(page.locator('.recorder-status')).toContainText('KyberSlash')
   await page.getByRole('link', { name: 'See how KyberSlash works' }).click()

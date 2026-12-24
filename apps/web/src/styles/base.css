@@ -85,5 +85,5 @@ main:focus { outline: none; }
   .wordmark { font-size: 1.6rem; }
   .wordmark svg { width: 2rem; }
   .site-header { flex-wrap: wrap; gap: 0 1rem; }
-  .site-header nav { gap: 1.2rem; }
+  .site-header nav { flex-wrap: wrap; gap: 0 1.1rem; }
 }

@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@cipherquake/bug-library": "workspace:*",
+    "@cipherquake/bunker": "workspace:*",
     "@cipherquake/shaker": "workspace:*",
     "@cipherquake/toy-engine": "workspace:*",
     "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",

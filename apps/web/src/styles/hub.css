@@ -13,12 +13,10 @@
 .fault-line path { vector-effect: non-scaling-stroke; }
 .station-list { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2rem; }
 .station h3 { font: 800 2.4rem/1 var(--display); margin-top: 0.8rem; }
-.station-mark { display: block; width: 3.2rem; fill: var(--room); stroke: var(--light-soft); stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 5 4; }
-.station-open .station-mark { fill: var(--lamp); stroke: var(--lamp); stroke-dasharray: none; }
+.station-mark { display: block; width: 3.2rem; fill: var(--lamp); stroke: var(--lamp); stroke-width: 3; stroke-linejoin: round; }
 .station-verb { color: var(--lamp); font-weight: 700; margin-bottom: 0.6rem; }
 .station p { max-width: 38ch; }
 .station .button { margin-top: 1.2rem; }
-.coming-soon { margin-top: 1.2rem; padding: 0.5rem 0; color: var(--light-soft); font-weight: 700; }
 
 .why { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr); gap: 1.5rem clamp(2rem, 6vw, 6rem); padding: clamp(3rem, 7vw, 6rem) var(--gutter); background: var(--enamel); }
 .why-body { display: grid; gap: 1.2rem; max-width: 68ch; }

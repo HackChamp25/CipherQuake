@@ -2,11 +2,11 @@ import type { Source } from '@cipherquake/bug-library'
 import { Link } from 'react-router'
 import { Cites, SourceList } from '../components/Sources.tsx'
 
-const stations: { name: string; verb: string; text: string; to?: string }[] = [
+const stations: { name: string; verb: string; text: string; to: string }[] = [
   { name: 'Museum', verb: 'Learn', text: 'Five real implementation bugs. Read the story, trigger the bug, then find the test that catches it.', to: '/museum' },
   { name: 'Simulator', verb: 'See', text: 'Record an encrypted chat, jump to a Q-Day you choose, and watch it get cracked. Then try again with hybrid protection.', to: '/simulator' },
   { name: 'Shaker', verb: 'Test', text: 'A command-line tool that plants bugs in crypto code and reports which ones your tests miss.', to: '/shaker' },
-  { name: 'Bunker', verb: 'Protect', text: 'A file vault that wraps keys under several unrelated kinds of maths, and can drop one if it breaks.' },
+  { name: 'Bunker', verb: 'Protect', text: 'An experimental file vault. It wraps one key with three different kinds of maths, and can drop one if it breaks.', to: '/bunker' },
 ]
 
 const sources: Source[] = [
@@ -27,14 +27,12 @@ export function HubPage() {
           </svg>
           <ol className="station-list">
             {stations.map((s) => (
-              <li key={s.name} className={s.to ? 'station station-open' : 'station'}>
+              <li key={s.name} className="station">
                 <svg className="station-mark" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 3 37 33H3Z" /></svg>
                 <h3>{s.name}</h3>
                 <p className="station-verb">{s.verb}</p>
                 <p>{s.text}</p>
-                {s.to
-                  ? <Link className="button button-lamp" to={s.to}>Open the {s.name}</Link>
-                  : <p className="coming-soon">Coming soon</p>}
+                <Link className="button button-lamp" to={s.to}>Open the {s.name}</Link>
               </li>
             ))}
           </ol>

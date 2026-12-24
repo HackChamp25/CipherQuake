@@ -97,7 +97,7 @@ function draw(canvas: HTMLCanvasElement, tall: boolean): void {
 
 const WORDS = { calm: 'Calm', tremor: 'Tremor', quake: 'Quake' }
 
-export function Recorder({ tall, children }: { tall: boolean; children?: ReactNode }) {
+export function Recorder({ tall, label, children }: { tall: boolean; label: string; children?: ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null)
   const [paused, setPaused] = useState(false)
   const [still] = useState(prefersReducedMotion)
@@ -143,7 +143,7 @@ export function Recorder({ tall, children }: { tall: boolean; children?: ReactNo
           <span className={`lamp lamp-${status.shake}`} aria-hidden="true" />
           <strong>{WORDS[status.shake]}.</strong> <span className="recorder-text">{status.text}</span>
         </p>
-        <p className="toy-label">Toy parameters: not real security</p>
+        <p className="toy-label">{label}</p>
         {!still && (
           <button type="button" className="quiet-button" onClick={() => setPaused(!paused)}>
             {paused ? 'Resume needle' : 'Pause needle'}
