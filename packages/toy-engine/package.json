@@ -1,0 +1,9 @@
+{
+  "name": "@cipherquake/toy-engine",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "type": "module",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@noble/hashes": "^2.5.1" }
+}
