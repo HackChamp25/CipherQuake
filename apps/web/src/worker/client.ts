@@ -1,4 +1,5 @@
 import type { DemoResult, DemoStep, Variant } from '@cipherquake/bug-library'
+import type { Attack, Line, Protection, Tape } from '../simulator/chat.ts'
 import type { Request, Response, TestReport } from './protocol.ts'
 
 type Handler = (response: Response) => void
@@ -44,5 +45,18 @@ export function runDemo(bugId: string, variant: Variant, seed: string): Promise<
 export function runTest(bugId: string, testId: string): Promise<TestReport> {
   return request({ kind: 'test', bugId, testId }, (r, resolve) => {
     if (r.kind === 'test-done') resolve(r.report)
+  })
+}
+
+export function record(protection: Protection, lines: Line[], seed: string): Promise<Tape> {
+  return request({ kind: 'record', protection, lines, seed }, (r, resolve) => {
+    if (r.kind === 'record-done') resolve(r.tape)
+  })
+}
+
+/** Eve gets the tape and nothing else. */
+export function attack(tape: Tape): Promise<Attack> {
+  return request({ kind: 'attack', tape }, (r, resolve) => {
+    if (r.kind === 'attack-done') resolve(r.attack)
   })
 }

@@ -29,7 +29,7 @@ test('an exhibit with results open is still accessible and fits', async ({ page 
 
 test('hub: the quake button runs a real attack, unbuilt tools say so', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByText('Coming soon')).toHaveCount(3)
+  await expect(page.getByText('Coming soon')).toHaveCount(2)
   await page.getByRole('button', { name: 'Trigger a quake' }).click()
   await expect(page.locator('.recorder-status')).toContainText('KyberSlash')
   await page.getByRole('link', { name: 'See how KyberSlash works' }).click()

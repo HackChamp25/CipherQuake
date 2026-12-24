@@ -1,0 +1,44 @@
+.simulator > section { padding-top: clamp(3rem, 6vw, 5rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
+.simulator > section:focus { outline: none; }
+
+.wire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); align-items: start; }
+.chat { display: grid; gap: 1rem; }
+.chat ol { display: grid; gap: 0.6rem; }
+.say { max-width: 88%; padding: 0.7rem 1rem; background: var(--enamel); border-left: 4px solid var(--light-soft); overflow-wrap: anywhere; }
+.say strong { display: block; font-size: 0.85rem; color: var(--light-soft); }
+.say-bob { justify-self: end; border-left: 0; border-right: 4px solid var(--lamp); }
+.composer { display: grid; gap: 0.8rem; margin-top: 0.5rem; padding-top: 1.2rem; border-top: 1px solid var(--seam); }
+.composer-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.4rem 0.8rem; }
+.composer-row label { grid-column: 1 / -1; font-size: 0.9rem; color: var(--light-soft); }
+.composer input[type='text'] { min-width: 0; font: inherit; color: var(--ink); background: var(--paper); border: 2px solid var(--seam); border-radius: 3px; padding: 0.6rem 0.8rem; }
+
+.tape { font-size: 0.95rem; }
+.tape dl { display: grid; gap: 0.8rem; padding-top: 1rem; }
+.tape dt { color: var(--ink-soft); font-size: 0.85rem; }
+.tape dd { font: 400 0.88rem/1.5 var(--mono); overflow-wrap: anywhere; }
+
+.dials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem); }
+.dial { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.3rem 1rem; max-width: 44rem; }
+.dial output { font: 800 2.6rem/1 var(--display); color: var(--lamp); white-space: nowrap; }
+.dial input { grid-column: 1 / -1; width: 100%; height: 2rem; margin: 0; accent-color: var(--lamp); cursor: pointer; }
+
+.readings { display: grid; gap: 0.3rem; }
+.readings q { font-weight: 700; }
+.readings li { overflow-wrap: anywhere; }
+.compare { border-collapse: collapse; width: 100%; max-width: 44rem; }
+.compare caption { text-align: left; font-weight: 700; padding-bottom: 0.6rem; }
+.compare th, .compare td { text-align: left; padding: 0.7rem 1rem 0.7rem 0; border-top: 1px solid var(--seam); }
+
+.plan { position: relative; padding: 1.4rem 0 0.4rem; }
+.plan-row { padding-bottom: 1rem; }
+.plan-label { display: block; font-size: 0.9rem; padding-bottom: 0.3rem; }
+.plan-track { position: relative; display: block; height: 1.5rem; }
+.plan-bar { position: absolute; top: 0; bottom: 0; background: var(--ink); }
+.plan-bar-secret { background: transparent; border: 2px solid var(--ink); }
+.plan-bar-exposed { background: repeating-linear-gradient(135deg, var(--red-ink) 0 6px, var(--paper) 6px 12px); border: 2px solid var(--red-ink); }
+.plan-qday { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; background: var(--red-ink); }
+.plan-key { font-size: 0.9rem; padding-bottom: 0.8rem; }
+
+@media (max-width: 52rem) {
+  .wire, .dials { grid-template-columns: minmax(0, 1fr); }
+}

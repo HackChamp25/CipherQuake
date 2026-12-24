@@ -31,6 +31,7 @@ export function Layout() {
         <nav aria-label="Main">
           <NavLink to="/" end>Stations</NavLink>
           <NavLink to="/museum">Museum</NavLink>
+          <NavLink to="/simulator">Simulator</NavLink>
         </nav>
       </header>
       <main id="content" ref={main} tabIndex={-1}>

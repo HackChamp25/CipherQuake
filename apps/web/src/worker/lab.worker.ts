@@ -1,5 +1,6 @@
 /// <reference lib="webworker" />
 import { findBug, subjectFor } from '@cipherquake/bug-library'
+import { attackTape, recordChat } from '../simulator/chat.ts'
 import type { Request, Response } from './protocol.ts'
 
 declare const self: DedicatedWorkerGlobalScope
@@ -8,6 +9,14 @@ const send = (response: Response) => self.postMessage(response)
 self.onmessage = ({ data }: MessageEvent<Request>) => {
   const { id } = data
   try {
+    if (data.kind === 'record') {
+      send({ id, kind: 'record-done', tape: recordChat(data.protection, data.lines, data.seed) })
+      return
+    }
+    if (data.kind === 'attack') {
+      send({ id, kind: 'attack-done', attack: attackTape(data.tape) })
+      return
+    }
     const bug = findBug(data.bugId)
     if (!bug) throw new Error(`No exhibit called ${data.bugId}`)
     if (data.kind === 'demo') {
