@@ -6,3 +6,5 @@ playwright-report/
 .tmp/
 *.log
 *.tsbuildinfo
+board.html
+board.json

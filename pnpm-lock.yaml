@@ -185,6 +185,9 @@ importers:
 
   .:
     devDependencies:
+      '@cipherquake/shaker':
+        specifier: workspace:*
+        version: link:packages/shaker
       '@eslint/js':
         specifier: ^10.0.1
         version: 10.0.1(eslint@10.17.0)
@@ -215,6 +218,9 @@ importers:
       '@cipherquake/bug-library':
         specifier: workspace:*
         version: link:../../packages/bug-library
+      '@cipherquake/shaker':
+        specifier: workspace:*
+        version: link:../../packages/shaker
       '@cipherquake/toy-engine':
         specifier: workspace:*
         version: link:../../packages/toy-engine
@@ -261,6 +267,12 @@ importers:
       '@cipherquake/toy-engine':
         specifier: workspace:*
         version: link:../toy-engine
+
+  packages/shaker:
+    dependencies:
+      '@cipherquake/bug-library':
+        specifier: workspace:*
+        version: link:../bug-library
 
   packages/toy-engine:
     dependencies:

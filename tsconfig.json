@@ -19,5 +19,5 @@
     "noEmit": true,
     "types": ["node", "vite/client"]
   },
-  "include": ["apps/*/src", "apps/*/e2e", "apps/*/scripts", "apps/*/*.ts", "packages/*/src", "packages/*/test", "packages/*/experiments", "*.ts"]
+  "include": ["apps/*/src", "apps/*/e2e", "apps/*/scripts", "apps/*/*.ts", "packages/*/src", "packages/*/test", "packages/*/experiments", "packages/shaker/targets/*/*.ts", "packages/shaker/scripts", "packages/shaker/results", "*.ts"]
 }

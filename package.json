@@ -7,7 +7,7 @@
   "type": "module",
   "packageManager": "pnpm@12.30.1",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
   },
   "scripts": {
     "dev": "vite apps/web",
@@ -17,9 +17,11 @@
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
     "e2e": "node apps/web/node_modules/@playwright/test/cli.js test -c apps/web",
-    "measure": "node packages/toy-engine/experiments/measure.ts"
+    "measure": "node packages/toy-engine/experiments/measure.ts",
+    "shake": "node packages/shaker/src/cli.ts shake"
   },
   "devDependencies": {
+    "@cipherquake/shaker": "workspace:*",
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
