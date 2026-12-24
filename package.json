@@ -1,0 +1,32 @@
+{
+  "name": "cipherquake",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Feel the quantum shock before it hits. Four post-quantum cryptography tools under one roof.",
+  "license": "MIT",
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @cipherquake/web dev",
+    "build": "pnpm --filter @cipherquake/web build",
+    "preview": "pnpm --filter @cipherquake/web preview",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "e2e": "pnpm --filter @cipherquake/web e2e",
+    "measure": "node packages/toy-engine/experiments/measure.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
