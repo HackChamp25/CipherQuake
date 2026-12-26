@@ -48,6 +48,7 @@ test('works with the keyboard alone', async ({ page, browserName }) => {
   const tabs = browserName !== 'webkit'
   await page.goto('/museum/dead-check')
   const skip = page.getByRole('link', { name: 'Skip to content' })
+  await expect(skip).toBeAttached() // Tab does nothing until the page is drawn.
   await (tabs ? page.keyboard.press('Tab') : skip.focus())
   await expect(skip).toBeFocused()
   await page.keyboard.press('Enter')

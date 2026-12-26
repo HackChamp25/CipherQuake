@@ -8,7 +8,7 @@ export default defineConfig({
   fullyParallel: true,
   // Firefox and WebKit are slower when several browsers share the machine.
   timeout: 60_000,
-  workers: process.env['CI'] ? 3 : 6,
+  workers: live ? 2 : process.env['CI'] ? 3 : 4,
   forbidOnly: Boolean(process.env['CI']),
   reporter: 'list',
   expect: { timeout: 15_000 },

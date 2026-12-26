@@ -8,6 +8,8 @@ const EXAMPLE_PASSPHRASE = 'example passphrase, not a secret'
 const upload = (name: string, buffer: Buffer) => ({ name, mimeType: 'application/octet-stream', buffer })
 
 async function saved(page: Page, button: string) {
+  // The button appears once the vault is ready. Unlocking is slow on purpose, so wait for that first.
+  await expect(page.getByRole('button', { name: button, exact: true })).toBeVisible({ timeout: 30_000 })
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: button, exact: true }).click()])
   return { name: download.suggestedFilename(), bytes: readFileSync(await download.path()) }
 }
