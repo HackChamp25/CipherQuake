@@ -118,6 +118,7 @@ export function createToyKem(parts: KemParts = correctKemParts) {
       return parts.ciphertextMatches(c, again) ? key : rejectionKey(sk.z, c)
     },
 
+    encrypt,
     decrypt,
     derive,
   }

@@ -3,7 +3,7 @@
  * packages/toy-engine/PARAMETERS.md. Rerun with: pnpm measure
  */
 import {
-  Meter, SeededRng, TOY_KEM, bytesEqual, centered, createToyKem, createToySig, dot, encodeMessage, subPoly,
+  Meter, SeededRng, TOY_KEM, bytesEqual, centered, createToyHint, createToyKem, createToySig, dot, encodeMessage, subPoly,
 } from '../src/index.ts'
 
 const deadline = (seconds: number) => { const end = performance.now() + seconds * 1000; return () => performance.now() < end }
@@ -51,3 +51,21 @@ while (more()) {
   }
 }
 console.log(`TOY-SIG: ${rejected} honest signatures rejected out of ${signatures}; ${(attempts / signatures).toFixed(2)} attempts on average, worst ${maxAttempts}`)
+
+const hinted = createToyHint()
+let hintRuns = 0
+let hintRejected = 0
+let hints = 0
+let mostHints = 0
+let noHints = 0
+more = deadline(15)
+while (more()) {
+  const { pk, sk } = hinted.keygen(rng)
+  const s = hinted.sign(sk, 'message', rng)
+  hintRuns++
+  hints += s.hints.length
+  mostHints = Math.max(mostHints, s.hints.length)
+  if (s.hints.length === 0) noHints++
+  if (!hinted.verify(pk, 'message', s)) hintRejected++
+}
+console.log(`TOY-HINT: ${hintRejected} honest signatures rejected out of ${hintRuns}; ${(hints / hintRuns).toFixed(2)} hints on average, most ${mostHints}, none in ${((100 * noHints) / hintRuns).toFixed(0)}%`)

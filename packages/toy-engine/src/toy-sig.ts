@@ -72,7 +72,7 @@ export function decompose(r: number): { high: number; low: number } {
   return { high: (value - low) / (2 * gamma2), low }
 }
 
-const highBits = (v: Vec): Vec => v.map((p) => p.map((c) => decompose(c).high))
+export const highBits = (v: Vec): Vec => v.map((p) => p.map((c) => decompose(c).high))
 const lowNorm = (v: Vec): number => Math.max(...v.flat().map((c) => Math.abs(decompose(c).low)))
 
 /** A sparse challenge: tau coefficients of +1 or -1, the rest zero. */
@@ -89,10 +89,11 @@ export function sampleChallenge(seed: Uint8Array): Poly {
   return c
 }
 
-const publicHash = (pk: SigPublicKey) => xof(32, 'sig-tr', pk.rho, encodeVec(pk.t))
-const messageHash = (pk: SigPublicKey, message: string) =>
-  xof(32, 'sig-mu', publicHash(pk), new TextEncoder().encode(message))
-const challengeHash = (mu: Uint8Array, w1: Vec) =>
+export const publicHash = (pk: SigPublicKey) => xof(32, 'sig-tr', pk.rho, encodeVec(pk.t))
+/** The public key goes in as its hash, so a verifier can carry just that. */
+export const messageHash = (keyHash: Uint8Array, message: string) =>
+  xof(32, 'sig-mu', keyHash, new TextEncoder().encode(message))
+export const challengeHash = (mu: Uint8Array, w1: Vec) =>
   xof(TOY_SIG.challengeBytes, 'sig-c', mu, encodeVec(w1))
 
 export interface SignOptions {
@@ -119,7 +120,7 @@ export function createToySig(parts: SigParts = correctSigParts) {
     sign(sk: SigSecretKey, message: string, rng: ByteSource, options: SignOptions = {}): Signature & { attempts: number } {
       const accept = options.acceptResponse ?? ((z: Vec) => infinityNorm(z, q) < gamma1 - beta)
       const A = expandSigMatrix(sk.pk.rho)
-      const mu = messageHash(sk.pk, message)
+      const mu = messageHash(publicHash(sk.pk), message)
       const maskSeed = xof(32, 'sig-mask-seed', sk.K, readSeed(rng, 32), mu)
       for (let attempts = 1; attempts <= 10_000; attempts++) {
         const y = Array.from({ length: l }, (_, i) =>
@@ -141,7 +142,7 @@ export function createToySig(parts: SigParts = correctSigParts) {
       if (parts.responseTooLarge(sig.z)) return false
       const c = sampleChallenge(sig.challenge)
       const w = subVec(mulMatVec(expandSigMatrix(pk.rho), sig.z, q), scaleVec(c, pk.t, q), q)
-      return bytesEqual(sig.challenge, challengeHash(messageHash(pk, message), highBits(w)))
+      return bytesEqual(sig.challenge, challengeHash(messageHash(publicHash(pk), message), highBits(w)))
     },
   }
 }
