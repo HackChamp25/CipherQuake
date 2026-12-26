@@ -43,7 +43,7 @@ pnpm preview             # serve the build
 pnpm --filter @cipherquake/web exec playwright install chromium firefox webkit   # once
 pnpm build && pnpm e2e   # browser tests, run against the build
 pnpm shake <config>      # plant bugs and test the tests, see packages/shaker
-pnpm measure             # re-measure toy failure rates (about 30 seconds)
+pnpm measure             # re-measure toy failure rates (about 45 seconds)
 ```
 
 The public site is [cipherquake.vercel.app](https://cipherquake.vercel.app). It is hosted on Vercel with the settings in `vercel.json`. To run the browser tests against a deployed copy, set `E2E_URL` to its address.
@@ -59,14 +59,14 @@ apps/web               Hub and the pages for all five tools (Vite, React)
   src/simulator        Chat, wiretap, attack and exposure arithmetic
   src/words.ts         The plain-language dictionary
   src/bunker           The vault's own worker, separate from the toy engine
-packages/toy-engine    TOY-KEM, TOY-SIG, TOY-CURVE, seeded randomness
+packages/toy-engine    Toy KEM, signatures, curve, hybrid, file signer, seeded randomness
 packages/quantum-lab   Simulated qubits, Shor's algorithm, TOY-RSA
 packages/bug-library   One typed definition per bug, used by Museum and Shaker
 packages/shaker        The cipherquake shake command and its targets
 packages/bunker        The vault, its threat model and its file format
 ```
 
-The toy engine takes its fragile pieces as parameters (`KemParts`, `SigParts`): how to read a seed, round a bit, compare ciphertexts, unpack a mask, check a norm. A bug replaces one piece and leaves the rest alone.
+The toy engine takes its fragile pieces as parameters (`KemParts`, `SigParts`, `HybridParts`, `ToolParts`, `HintParts`): for example how to read a seed, round a bit, compare ciphertexts or check a norm. A bug replaces one piece and leaves the rest alone.
 
 Each bug is also described as a one-place source edit (`find` and `replace`). A unit test applies that edit to a copy of the engine and checks that it behaves like the version in the Museum, so the Shaker can reuse it.
 

@@ -110,7 +110,7 @@ The page also lists what researchers think a real attack would need. In 2019 a l
 
 ### Museum: good maths, bad code
 
-The maths can be fine while the program using it is broken. Five true stories:
+The maths can be fine while the program using it is broken. Nine stories:
 
 | Exhibit | What went wrong | In everyday terms |
 |---|---|---|
@@ -119,10 +119,14 @@ The maths can be fine while the program using it is broken. Five true stories:
 | **The Original Dilithium Bug** | Each random number was used twice, so subtracting two values cancelled the disguise | Two people in the same mask are easy to compare |
 | **Bad Dice** | The random numbers were not random enough | A 32-digit code where 30 digits are always zero |
 | **The Check That Never Ran** | A safety limit was doubled by mistake, so nothing could ever fail it | A height limit taller than any vehicle |
+| **Only the First 16 Megabytes** | A signing tool read the first 16 MB of a file, ignored the rest and reported success | A notary who stamps a contract after reading two thirds of it |
+| **The Last 32 Bytes** | The tamper check skipped the last 32 of 1,568 bytes, and that small gap leaked the key | A guard who never checks the last two letters of your name |
+| **The Lock That Was Zero** | A hybrid connection accepted a zero as one of its two secrets, so only one lock was working | An empty jar handed over as a secret ingredient |
+| **One Character Too Many** | "Less than" became "less than or equal", so one signature could be written in several valid ways | Tickets "17" and "017" for the same coat |
 
 In most of them, everything looked fine. Messages decrypted and signatures verified. **"It works" does not mean "it is safe".**
 
-Two honest details: Bad Dice is our own variation inspired by real incidents, and The Check That Never Ran did not let strangers forge signatures.
+Some honest details: Bad Dice is our own variation inspired by real incidents. The Check That Never Ran and One Character Too Many did not let strangers forge signatures. In The Lock That Was Zero, the post-quantum lock still held. The 16 MB bug was in OpenSSL's command-line tool, not in its library.
 
 ### Simulator: why hybrid protection helps
 
@@ -134,7 +138,7 @@ Programs come with automatic tests. But are the tests any good? Shaker plants a 
 
 It is like testing a smoke alarm with real smoke, not just checking that its light is on.
 
-Our everyday tests caught 1 planted bug of 7. Adding tests built from the Museum's lessons caught all 7.
+Our everyday tests caught 1 planted bug of 11. Adding tests built from the Museum's lessons caught all 11.
 
 ### Bunker: three locks from three makers
 
@@ -177,7 +181,7 @@ Nothing here can break real encryption.
 1. **Epicentre:** hide a number, run Shor's algorithm, and watch the lock open.
 2. **Simulator:** record the chat, jump to Q-Day, and watch it get read. Replay with hybrid.
 3. **Museum:** open The Missing Tamper Check. Run the broken version, then the correct one.
-4. **Shaker:** point at 1 of 7, then 7 of 7.
+4. **Shaker:** point at 1 of 11, then 11 of 11.
 5. **Bunker:** seal a file, open it, and drop an algorithm. Read the experimental warning aloud.
 
 **Questions people will ask:**

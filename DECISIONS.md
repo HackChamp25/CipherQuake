@@ -117,3 +117,19 @@
 **Hosted on Vercel, as plain files.** No Vercel analytics or functions. The host adds headers that a page cannot set for itself, such as the one that stops other sites framing it.
 
 **TypeScript stays on 6 for now.** typescript-eslint does not support version 7 yet.
+
+## Four more exhibits
+
+**All four are public and fixed.** Each cites the vendor's or the maintainers' advisory, a CVE record or the fixing commit. We did not test the affected libraries ourselves.
+
+**Severity follows the published score.** Our label says High or Moderate, and the page gives the CVSS number. For OpenSSL we also give its own, lower rating.
+
+**New toy schemes, not changes to old ones.** Hybrid, file signing and hints live in their own files, so the first five exhibits behave as before. TOY-HINT signs with TOY-SIG and adds the compressed key and hints on top.
+
+**The file limit is 16 KB, not 16 MB.** The mistake is the same and the demo stays quick. The page says so.
+
+**The Last 32 Bytes solves equations.** Two unprotected numbers per message give two exact equations about the secret, and 64 are enough. The toy does not compress its messages, so this does not carry over to real ML-KEM. The published attack works differently.
+
+**We hand over the lattice secret in The Lock That Was Zero.** It stands for the bad day hybrid protection exists for. The page says that nobody has publicly broken ML-KEM.
+
+**One test uses a chosen run.** Twenty random changes miss the gap in The Last 32 Bytes about two times in three. The Museum shows a fixed run that misses, and says so.

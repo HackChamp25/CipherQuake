@@ -40,13 +40,13 @@ Write plainly. No hype, no "unbreakable", no scare stories. Record choices that 
 ## Add an exhibit
 
 1. Create `packages/bug-library/src/bugs/<id>.ts` exporting a `BugEntry`. The type lists everything it needs.
-2. If the bug lives somewhere the engine cannot swap yet, add a piece to `KemParts` or `SigParts`.
+2. If the bug lives somewhere the engine cannot swap yet, add a piece to one of the engine's parts (`KemParts`, `SigParts`, `HybridParts`, `ToolParts`, `HintParts`), or add a new one to `Subject`. Then add an ordinary test for it to Shaker's everyday suite and one that catches your bug to the thorough suite.
 3. Write the demo so it computes its result. It must succeed on the broken version and fail on the correct one, for any seed.
 4. Provide at least two tests that catch the bug and two plausible ones that miss it, each with an explanation.
 5. Give every paragraph of history a source.
 6. Add the entry to `src/index.ts` and create `test/<id>.test.ts` with the one-line `exhibitSuite('<id>')` call.
 7. Run `node packages/shaker/scripts/record-toy-results.ts`, so the Shaker page includes the new bug.
-8. Search the site and docs for "five" and "seven". Some sentences count the exhibits or planted bugs.
+8. Search the site, docs and browser tests for "nine", "of 9" and "of 11". Some sentences count the exhibits or planted bugs.
 
 ## Update the figures
 

@@ -1,6 +1,6 @@
 # Research gaps
 
-Claims we could not verify, or chose to leave out. Checked on 24 December 2026.
+Claims we could not verify, or chose to leave out. Checked on 24 to 26 December 2026.
 
 - **Weak randomness in PQC key generation.** We found no confirmed incident in a shipped PQC library. Bad Dice says so and cites the nearest cases.
 - **Debian advisory DSA-1571.** The Debian site served a browser check instead of the page, so we cite the CVE record. The often-quoted figure of 32,768 possible keys is left out, because we did not verify it.
@@ -22,3 +22,7 @@ Claims we could not verify, or chose to leave out. Checked on 24 December 2026.
 - **The largest quantum computer today.** Trackers disagree, and count different things. The Epicentre shows two published experiments instead of naming a record holder.
 - **Cloudflare's 73%.** Taken from its 2026 Year in Review post. We did not check the underlying data. It covers human HTTPS connections to Cloudflare only.
 - **Safari itself.** We test WebKit, the engine behind it, not Safari on a Mac or iPhone. Moving between controls with Tab is tested in Chromium and Firefox only.
+- **The four newest exhibits.** We read the advisories, CVE records and fixing commits. We did not run the affected versions or the published proofs of concept.
+- **The wolfSSL attack's figures.** The 98% success rate and the roughly 350 messages come from the CVE record. We did not reproduce them. One secondary source gives a score of 7.5, and we use the 8.3 from the CVE record.
+- **Which ml-dsa versions had the repeated-hint bug.** The CVE record says 0.0.4 up to 0.1.0-rc.4. The advisory text names 0.1.0-rc.2 and commits since February 2025. We use the CVE range.
+- **Who found the Russh bug.** The records we read name nobody, so the exhibit does not either.
