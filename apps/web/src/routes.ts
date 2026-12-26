@@ -9,6 +9,6 @@ export const pages: { path: string; title: string; description: string }[] = [
   { path: '/simulator', title: 'Simulator | CipherQuake', description: 'Record an encrypted chat, jump to Q-Day, crack it, then replay it with hybrid protection.' },
   { path: '/shaker', title: 'Shaker | CipherQuake', description: 'Plant bugs in cryptographic code, one at a time, and see which ones the tests miss.' },
   { path: '/bunker', title: 'Bunker | CipherQuake', description: 'An experimental file vault that wraps one key with lattice, code-based and elliptic-curve secrets.' },
-  { path: '/museum', title: 'Museum | CipherQuake', description: 'Five real post-quantum implementation bugs you can trigger safely.' },
+  { path: '/museum', title: 'Museum | CipherQuake', description: 'Nine kinds of real implementation bug in post-quantum code that you can trigger safely.' },
   ...bugs.map((b) => ({ path: `/museum/${b.id}`, title: `${b.title} | CipherQuake`, description: b.summary })),
 ]

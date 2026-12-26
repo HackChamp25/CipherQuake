@@ -2,8 +2,8 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  Meter, SeededRng, TOY_KEM, TOY_SIG, createToyKem, createToySig, infinityNorm, maskFromSignature, mod,
-  rejectionKey, type ByteSource,
+  Meter, SeededRng, TOY_KEM, TOY_SIG, TOY_TOOL, createToyHybrid, createToyKem, createToySig, createToyTool, hintsInOrder, infinityNorm,
+  maskFromSignature, mod, rejectionKey, type ByteSource,
 } from '../src/index.ts'
 
 const kem = createToyKem()
@@ -51,4 +51,35 @@ test('The Check That Never Ran: a response just over the limit is refused', () =
     acceptResponse: (z) => infinityNorm(z, TOY_SIG.q) >= limit && z.flat().every((x) => x > -TOY_SIG.gamma1 && x <= TOY_SIG.gamma1),
   })
   assert.equal(sig.verify(pk, 'm', over), false)
+})
+
+test('Only the First 16 Megabytes: a file one byte too long gives an error', () => {
+  const rng = new SeededRng('thorough-file')
+  const { sk } = sig.keygen(rng)
+  const tool = createToyTool()
+  tool.signFile(sk, new Uint8Array(TOY_TOOL.bufferBytes), rng)
+  assert.throws(() => tool.signFile(sk, new Uint8Array(TOY_TOOL.bufferBytes + 1), rng))
+})
+
+test('The Last 32 Bytes: a change to the very last number is noticed', () => {
+  const rng = new SeededRng('thorough-last')
+  const { pk, sk } = kem.keygen(rng)
+  const { c } = kem.encaps(pk, rng)
+  const nudged = { u: c.u, v: c.v.map((x, i) => (i === c.v.length - 1 ? mod(x + 1, TOY_KEM.q) : x)) }
+  assert.deepEqual(kem.decaps(sk, nudged), rejectionKey(sk.z, nudged))
+})
+
+test('The Lock That Was Zero: both sides refuse a zero', () => {
+  const rng = new SeededRng('thorough-zero')
+  const hybrid = createToyHybrid()
+  const { offer, secrets } = hybrid.start(rng)
+  const { reply } = hybrid.answer(offer, rng)
+  assert.throws(() => hybrid.answer({ ...offer, point: null }, rng))
+  assert.throws(() => hybrid.finish(secrets, { ...reply, point: null }))
+})
+
+test('One Character Too Many: hints may go up, but not down or stay the same', () => {
+  assert.equal(hintsInOrder([3, 4]), true)
+  assert.equal(hintsInOrder([4, 3]), false)
+  assert.equal(hintsInOrder([3, 3]), false)
 })

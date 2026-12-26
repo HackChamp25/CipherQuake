@@ -73,7 +73,7 @@ test('keeps working when storage is blocked', async ({ page }) => {
   await page.getByRole('button', { name: 'Run test: Give it a faulty random source' }).click()
   await expect(page.getByText('Exhibit completed')).toBeVisible()
   await page.getByRole('link', { name: 'Back to all exhibits' }).click()
-  await expect(page.getByText('1 of 5')).toBeVisible()
+  await expect(page.getByText('1 of 9')).toBeVisible()
   await expect(page.getByText(/blocking storage/)).toBeVisible()
 })
 

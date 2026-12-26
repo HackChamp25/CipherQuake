@@ -36,11 +36,11 @@ for (const bug of bugs) {
     await expect(page.getByText(bug.takeaway)).toBeVisible()
     await page.goto('/museum')
     await expect(page.getByRole('link', { name: new RegExp(bug.title) })).toContainText('Completed')
-    await expect(page.getByText('1 of 5')).toBeVisible()
+    await expect(page.getByText(`1 of ${bugs.length}`)).toBeVisible()
   })
 }
 
-test('all five exhibits in one visit', async ({ page }) => {
+test('all exhibits in one visit', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/museum')
   await page.getByRole('link', { name: new RegExp(bugs[0]!.title) }).click()
@@ -53,7 +53,7 @@ test('all five exhibits in one visit', async ({ page }) => {
     if (i < bugs.length - 1) await page.getByRole('link', { name: /^Next exhibit/ }).click()
   }
   await page.getByRole('link', { name: 'Back to all exhibits' }).click()
-  await expect(page.getByText('5 of 5')).toBeVisible()
+  await expect(page.getByText(`${bugs.length} of ${bugs.length}`)).toBeVisible()
   await page.getByRole('button', { name: 'Clear progress' }).click()
-  await expect(page.getByText('0 of 5')).toBeVisible()
+  await expect(page.getByText(`0 of ${bugs.length}`)).toBeVisible()
 })

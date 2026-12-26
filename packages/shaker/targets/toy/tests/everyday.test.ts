@@ -2,10 +2,15 @@
 // obviously wrong input is refused. Shaker copies ../src in from the toy engine.
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { Meter, SeededRng, TOY_KEM, bytesEqual, createToyKem, createToySig, toMessageBit, toHex } from '../src/index.ts'
+import {
+  Meter, SeededRng, TOY_KEM, bytesEqual, createToyHint, createToyHybrid, createToyKem, createToySig, createToyTool, toMessageBit, toHex,
+} from '../src/index.ts'
 
 const kem = createToyKem()
 const sig = createToySig()
+const hybrid = createToyHybrid()
+const tool = createToyTool()
+const hinted = createToyHint()
 
 test('both sides agree on the shared secret', () => {
   const rng = new SeededRng('everyday-kem')
@@ -39,5 +44,34 @@ test('honest signatures verify, and fail for another message', () => {
     const s = sig.sign(sk, `m${i}`, rng)
     assert.ok(sig.verify(pk, `m${i}`, s))
     assert.ok(!sig.verify(pk, `other ${i}`, s))
+  }
+})
+
+test('hybrid handshakes agree', () => {
+  const rng = new SeededRng('everyday-hybrid')
+  for (let i = 0; i < 20; i++) {
+    const { offer, secrets } = hybrid.start(rng)
+    const { reply, key } = hybrid.answer(offer, rng)
+    assert.ok(bytesEqual(key, hybrid.finish(secrets, reply)))
+  }
+})
+
+test('a signed file verifies, and a changed one does not', () => {
+  const rng = new SeededRng('everyday-file')
+  const { pk, sk } = sig.keygen(rng)
+  const file = rng.read(1000)
+  const s = tool.signFile(sk, file, rng)
+  assert.ok(tool.verifyFile(pk, file, s))
+  file[999]! ^= 1
+  assert.ok(!tool.verifyFile(pk, file, s))
+})
+
+test('signatures with hints verify, and fail for another message', () => {
+  const rng = new SeededRng('everyday-hint')
+  const { pk, sk } = hinted.keygen(rng)
+  for (let i = 0; i < 20; i++) {
+    const s = hinted.sign(sk, `m${i}`, rng)
+    assert.ok(hinted.verify(pk, `m${i}`, s))
+    assert.ok(!hinted.verify(pk, `other ${i}`, s))
   }
 })

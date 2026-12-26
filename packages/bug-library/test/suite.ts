@@ -50,7 +50,10 @@ export function exhibitSuite(id: string): void {
     cpSync(engineSource, dir, { recursive: true })
     writeFileSync(`${dir}/${file}`, original.replace(find, () => replace))
     const mutated = (await import(/* @vite-ignore */ pathToFileURL(`${dir}/index.ts`).href)) as typeof Engine
-    const subject: Subject = { kem: mutated.correctKemParts, sig: mutated.correctSigParts }
+    const subject: Subject = {
+      kem: mutated.correctKemParts, sig: mutated.correctSigParts, hybrid: mutated.correctHybridParts,
+      tool: mutated.correctToolParts, hint: mutated.correctHintParts,
+    }
     for (const test of bug.tests) expect(test.run(subject).passed, test.name).toBe(!test.detects)
     expect(bug.demo.run(subject, 'mutant', () => undefined).attackSucceeded).toBe(true)
   })

@@ -54,7 +54,7 @@ export function ShakerPage() {
         <h2 id="board-title">Same bugs, two test suites</h2>
         <p className="lead">
           The target is our toy engine. The everyday suite checks that things work and that wrong keys and messages fail. It caught {everyday.killed} of {everyday.decided} bugs.
-          Adding five tests from the Museum caught {thorough.killed} of {thorough.decided}.
+          Adding nine tests from the Museum caught {thorough.killed} of {thorough.decided}.
         </p>
         <div className="board" role="region" aria-label="Kill board" tabIndex={0}>
           <table>

@@ -1,10 +1,12 @@
 import {
-  Meter, N, type SeededRng, TOY_KEM, centered, correctKemParts, correctSigParts, createToyKem, mod, monomial,
+  Meter, N, type SeededRng, TOY_KEM, centered, correctHintParts, correctHybridParts, correctKemParts, correctSigParts, correctToolParts, createToyKem, mod, monomial,
   toyOpen, toySeal, zeroPoly, type KemCiphertext, type KemPublicKey, type KemSecretKey, type Poly, type Vec,
 } from '@cipherquake/toy-engine'
 import type { BugEntry, Cell, Subject, Variant } from './types.ts'
 
-export const correctSubject: Subject = { kem: correctKemParts, sig: correctSigParts }
+export const correctSubject: Subject = {
+  kem: correctKemParts, sig: correctSigParts, hybrid: correctHybridParts, tool: correctToolParts, hint: correctHintParts,
+}
 
 export const subjectFor = (bug: BugEntry, variant: Variant): Subject =>
   variant === 'correct' ? correctSubject : bug.mutation.apply(correctSubject)

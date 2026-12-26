@@ -4,7 +4,7 @@ import { Cites, SourceList } from '../components/Sources.tsx'
 
 const stations: { name: string; verb: string; text: string; to: string }[] = [
   { name: 'Epicentre', verb: 'Run', text: 'Run the quantum algorithm behind the threat, on simulated qubits, and break a tiny lock with it.', to: '/epicentre' },
-  { name: 'Museum', verb: 'Learn', text: 'Five real implementation bugs. Read the story, trigger the bug, then find the test that catches it.', to: '/museum' },
+  { name: 'Museum', verb: 'Learn', text: 'Nine kinds of real implementation bug. Read the story, trigger the bug, then find the test that catches it.', to: '/museum' },
   { name: 'Simulator', verb: 'See', text: 'Record an encrypted chat, jump to a Q-Day you choose, and watch it get cracked. Then try again with hybrid protection.', to: '/simulator' },
   { name: 'Shaker', verb: 'Test', text: 'A command-line tool that plants bugs in crypto code and reports which ones your tests miss.', to: '/shaker' },
   { name: 'Bunker', verb: 'Protect', text: 'An experimental file vault. It wraps one key with three different kinds of maths, and can drop one if it breaks.', to: '/bunker' },

@@ -16,7 +16,7 @@ export function MuseumPage() {
       <header className="page-head">
         <h1>Museum of things that shook</h1>
         <p className="lead">
-          Five exhibits, each built on a real mistake in cryptographic code. In each exhibit you attack a small working copy, then look for the test that would have caught it.
+          Nine exhibits, each built on a real mistake in cryptographic code. In each exhibit you attack a small working copy, then look for the test that would have caught it.
         </p>
       </header>
 

@@ -1,4 +1,4 @@
-import type { KemParts, SigParts } from '@cipherquake/toy-engine'
+import type { HintParts, HybridParts, KemParts, SigParts, ToolParts } from '@cipherquake/toy-engine'
 
 export type Variant = 'correct' | 'broken'
 
@@ -6,6 +6,9 @@ export type Variant = 'correct' | 'broken'
 export interface Subject {
   kem: KemParts
   sig: SigParts
+  hybrid: HybridParts
+  tool: ToolParts
+  hint: HintParts
 }
 
 export interface Source {

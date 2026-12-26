@@ -1,7 +1,7 @@
 import { bugs } from '@cipherquake/bug-library'
 import type { Mutation, ShakeConfig } from '../../src/types.ts'
 
-/** The five Museum bugs, taken from the same definitions the exhibits use. */
+/** The Museum bugs, taken from the same definitions the exhibits use. */
 const museum: Mutation[] = bugs.map((b) => ({
   id: b.id,
   title: b.title,

@@ -43,6 +43,38 @@ export const toyResults: ToyResults = [
     "thorough": "killed"
   },
   {
+    "id": "big-file",
+    "title": "Only the First 16 Megabytes",
+    "description": "Silently cut files off at the buffer limit.",
+    "exhibit": "big-file",
+    "everyday": "survived",
+    "thorough": "killed"
+  },
+  {
+    "id": "last-bytes",
+    "title": "The Last 32 Bytes",
+    "description": "Compare all but the last two numbers of the ciphertext.",
+    "exhibit": "last-bytes",
+    "everyday": "survived",
+    "thorough": "killed"
+  },
+  {
+    "id": "zero-lock",
+    "title": "The Lock That Was Zero",
+    "description": "Accept a zero from the other side of the curve exchange.",
+    "exhibit": "zero-lock",
+    "everyday": "survived",
+    "thorough": "killed"
+  },
+  {
+    "id": "one-character",
+    "title": "One Character Too Many",
+    "description": "Allow repeated hint positions in a signature.",
+    "exhibit": "one-character",
+    "everyday": "survived",
+    "thorough": "killed"
+  },
+  {
     "id": "guessable-rejection",
     "title": "Guessable rejection key",
     "description": "Derive the key for bad ciphertexts from zeros instead of the secret z.",
