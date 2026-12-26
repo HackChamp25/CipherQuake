@@ -8,12 +8,12 @@ export default defineConfig({
   fullyParallel: true,
   // Firefox and WebKit are slower when several browsers share the machine.
   timeout: 60_000,
-  workers: live ? 2 : process.env['CI'] ? 3 : 4,
+  workers: live ? 2 : 3,
   forbidOnly: Boolean(process.env['CI']),
   reporter: 'list',
   expect: { timeout: 15_000 },
   // Recording traces on every run made the suite several times slower. Use --trace on to debug.
-  use: { baseURL: live ?? 'http://localhost:4173', actionTimeout: 8_000 },
+  use: { baseURL: live ?? 'http://localhost:4173', actionTimeout: 20_000 },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } } },
     { name: 'mobile', use: { ...devices['Pixel 7'] } },

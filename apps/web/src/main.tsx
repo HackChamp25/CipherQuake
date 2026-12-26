@@ -27,6 +27,15 @@ import { SimulatorPage } from './pages/Simulator.tsx'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Missing #root')
+
+// Wait for the main fonts, but never longer than a second. Drawn earlier, the text reflows
+// when they arrive and buttons move away from the pointer.
+const fonts = ['400 1em B612', '700 1em B612', '800 1em "Sofia Sans Extra Condensed Variable"']
+await Promise.race([
+  Promise.allSettled(fonts.map((font) => document.fonts.load(font))),
+  new Promise((resolve) => setTimeout(resolve, 1000)),
+])
+
 createRoot(root).render(
   <StrictMode>
     <BrowserRouter>
