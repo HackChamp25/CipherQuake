@@ -60,7 +60,7 @@
 
 **Exit code 1 only for survivors.** Timeouts and build failures are shown but do not fail the run.
 
-**Exhibit links in the HTML report point to a local server by default.** The site is not published. `--museum` changes the address.
+**Exhibit links in the HTML report point to the public site by default.** `--museum` changes the address.
 
 **The site's kill board is recorded, not live.** Browsers cannot run a test suite in a folder. A unit test repeats the runs and compares.
 
@@ -113,3 +113,7 @@
 **GitHub Actions are pinned to exact commits.** A tag can be moved, a commit cannot.
 
 **Dependency updates arrive monthly in one group,** except Bunker's cryptography libraries, which each get their own pull request.
+
+**Hosted on Vercel, as plain files.** No Vercel analytics or functions. The host adds headers that a page cannot set for itself, such as the one that stops other sites framing it.
+
+**TypeScript stays on 6 for now.** typescript-eslint does not support version 7 yet.

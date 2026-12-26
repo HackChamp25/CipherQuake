@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/HackChamp25/CipherQuake/actions/workflows/ci.yml/badge.svg)](https://github.com/HackChamp25/CipherQuake/actions/workflows/ci.yml)
 
-**Feel the quantum shock before it hits.**
+**Feel the quantum shock before it hits.** Try it now: **[cipherquake.vercel.app](https://cipherquake.vercel.app)**
 
 A future quantum computer could break the way we agree on secret keys online. Replacements exist, but new code has bugs. CipherQuake is a hands-on lab where you can see both problems for yourself, safely, in your browser.
 
@@ -45,6 +45,8 @@ pnpm build && pnpm e2e   # browser tests, run against the build
 pnpm shake <config>      # plant bugs and test the tests, see packages/shaker
 pnpm measure             # re-measure toy failure rates (about 30 seconds)
 ```
+
+The public site is [cipherquake.vercel.app](https://cipherquake.vercel.app). It is hosted on Vercel with the settings in `vercel.json`. To run the browser tests against a deployed copy, set `E2E_URL` to its address.
 
 `apps/web/dist` works on any static host that serves it from the root of a domain. Each page gets its own HTML file, and there is a `404.html`.
 

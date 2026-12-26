@@ -19,7 +19,7 @@ and code you trust.
   --jobs <n>          Copies to work on at once
   --json <file>       Write the full results
   --html <file>       Write the kill board
-  --museum <url>      Where exhibit links point (default http://localhost:5173/museum)
+  --museum <url>      Where exhibit links point (default https://cipherquake.vercel.app/museum)
 
 Exit codes: 0 no survivors, 1 at least one survivor, 2 the run could not be trusted.
 `
@@ -30,7 +30,7 @@ async function main(): Promise<number> {
     options: {
       target: { type: 'string' }, only: { type: 'string' }, jobs: { type: 'string' },
       json: { type: 'string' }, html: { type: 'string' },
-      museum: { type: 'string', default: 'http://localhost:5173/museum' },
+      museum: { type: 'string', default: 'https://cipherquake.vercel.app/museum' },
       help: { type: 'boolean', short: 'h', default: false },
     },
   })

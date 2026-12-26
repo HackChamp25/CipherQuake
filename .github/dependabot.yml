@@ -8,6 +8,10 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: monthly }
+    ignore:
+      # typescript-eslint does not support TypeScript 7 yet. Remove this when it does.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     groups:
       # Bunker's cryptography libraries stay out of the group: each update there is its own decision.
       tools:

@@ -18,7 +18,8 @@ if (!template.includes('Content-Security-Policy')) throw new Error('Could not in
 const render = (title: string, description: string) =>
   template
     .replace(/<title>.*?<\/title>/, () => `<title>${escape(title)}</title>`)
-    .replace(/(<meta name="description" content=").*?(")/, (_, a: string, b: string) => a + escape(description) + b)
+    .replace(/(<meta (?:name="|property="og:)description" content=").*?(")/g, (_, a: string, b: string) => a + escape(description) + b)
+    .replace(/(<meta property="og:title" content=").*?(")/, (_, a: string, b: string) => a + escape(title) + b)
 
 for (const page of pages) {
   const folder = `${dist}${page.path.slice(1)}`

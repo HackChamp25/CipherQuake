@@ -2,7 +2,7 @@
 
 No maths background needed. Read a part, do its "See it" step on the site, then move on. The last part helps you explain it to someone else.
 
-Start the site with `corepack pnpm dev` and open the address it prints.
+Open [cipherquake.vercel.app](https://cipherquake.vercel.app), or run your own copy with `corepack pnpm dev`.
 
 ## 1. The idea in one minute
 
