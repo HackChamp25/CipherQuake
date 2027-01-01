@@ -34,9 +34,9 @@ test('an exhibit with results open is still accessible and fits', async ({ page 
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
 })
 
-test('hub: the quake button runs a real attack, and all five stations are open', async ({ page }) => {
+test('hub: the quake button runs a real attack, and all six stations are open', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('.station').getByRole('link')).toHaveCount(5)
+  await expect(page.locator('.station').getByRole('link')).toHaveCount(6)
   await page.getByRole('button', { name: 'Trigger a quake' }).click()
   await expect(page.locator('.recorder-status')).toContainText('KyberSlash')
   await page.getByRole('link', { name: 'See how KyberSlash works' }).click()

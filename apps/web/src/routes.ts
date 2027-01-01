@@ -1,3 +1,4 @@
+import { challenges } from '@cipherquake/arena'
 import { bugs } from '@cipherquake/bug-library'
 
 /** Every page that exists. The build writes one HTML file for each. */
@@ -11,4 +12,6 @@ export const pages: { path: string; title: string; description: string }[] = [
   { path: '/bunker', title: 'Bunker | CipherQuake', description: 'An experimental file vault that wraps one key with lattice, code-based and elliptic-curve secrets.' },
   { path: '/museum', title: 'Museum | CipherQuake', description: 'Nine kinds of real implementation bug in post-quantum code that you can trigger safely.' },
   ...bugs.map((b) => ({ path: `/museum/${b.id}`, title: `${b.title} | CipherQuake`, description: b.summary })),
+  { path: '/arena', title: 'Arena | CipherQuake', description: 'Twenty-five locks to break yourself, from a first cipher to lattice signatures and power traces.' },
+  ...challenges.map((c) => ({ path: `/arena/${c.id}`, title: `${c.title} | CipherQuake`, description: `${c.level} challenge. ${c.tagline}` })),
 ]

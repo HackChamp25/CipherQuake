@@ -11,6 +11,7 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "@cipherquake/arena": "workspace:*",
     "@cipherquake/bug-library": "workspace:*",
     "@cipherquake/bunker": "workspace:*",
     "@cipherquake/quantum-lab": "workspace:*",

@@ -4,3 +4,5 @@
 *.cqvault binary
 *.cqkey binary
 *.cqaddr binary
+*.zip binary
+packages/arena/handouts/*/output.json linguist-generated -diff

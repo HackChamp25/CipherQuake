@@ -22,6 +22,7 @@ export const wordGroups: { title: string; words: Word[] }[] = [
       { term: 'Signature', also: 'digital signature', meaning: 'Proof that a message came from the holder of a private key and has not been changed. It does not hide the message.', like: 'A wax seal only one person can make.', see: '/museum/dilithium-2017' },
       { term: 'Hash', also: 'SHA-3 fingerprint', meaning: 'A short fingerprint of some data. Change one letter and the fingerprint changes completely.' },
       { term: 'Random numbers', also: 'randomness entropy seed', meaning: 'Where keys come from. If an attacker can guess them, they can guess the key.', see: '/museum/bad-dice' },
+      { term: 'Capture the flag', also: 'CTF flag challenge', meaning: 'A security puzzle. Break the lock and you find a secret phrase, the flag, which proves you did it.', see: '/arena' },
       { term: 'Passphrase', also: 'password scrypt', meaning: 'Words you remember that protect a key stored in a file. A slow function called scrypt makes each guess expensive.', see: '/bunker' },
     ],
   },

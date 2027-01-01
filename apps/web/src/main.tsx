@@ -10,10 +10,13 @@ import './styles/shaker.css'
 import './styles/bunker.css'
 import './styles/epicentre.css'
 import './styles/learn.css'
+import './styles/arena.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes } from 'react-router'
 import { Layout } from './components/Layout.tsx'
+import { ArenaPage } from './pages/Arena.tsx'
+import { ChallengePage } from './pages/Challenge.tsx'
 import { BunkerPage } from './pages/Bunker.tsx'
 import { StartPage } from './pages/Start.tsx'
 import { WordsPage } from './pages/Words.tsx'
@@ -50,6 +53,8 @@ createRoot(root).render(
           <Route path="simulator" element={<SimulatorPage />} />
           <Route path="museum" element={<MuseumPage />} />
           <Route path="museum/:id" element={<ExhibitPage />} />
+          <Route path="arena" element={<ArenaPage />} />
+          <Route path="arena/:id" element={<ChallengePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

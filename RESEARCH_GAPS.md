@@ -25,4 +25,5 @@ Claims we could not verify, or chose to leave out. Checked on 24 to 26 December 
 - **The four newest exhibits.** We read the advisories, CVE records and fixing commits. We did not run the affected versions or the published proofs of concept.
 - **The wolfSSL attack's figures.** The 98% success rate and the roughly 350 messages come from the CVE record. We did not reproduce them. One secondary source gives a score of 7.5, and we use the 8.3 from the CVE record.
 - **Which ml-dsa versions had the repeated-hint bug.** The CVE record says 0.0.4 up to 0.1.0-rc.4. The advisory text names 0.1.0-rc.2 and commits since February 2025. We use the CVE range.
+- **Papers behind the Arena.** For Prange and for Nguyen and Regev we checked the bibliographic records and search summaries, not the full papers. Other challenges describe general methods and name no source.
 - **Who found the Russh bug.** The records we read name nobody, so the exhibit does not either.

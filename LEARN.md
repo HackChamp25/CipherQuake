@@ -163,6 +163,7 @@ You get three kinds of file:
 | Qubit estimates and the 73% figure | **Real published figures,** each with its source |
 | Quantum computer in the Simulator | **Stand-in.** An ordinary search breaks the tiny curve. No quantum computing takes place |
 | KyberSlash timing | **Simulated.** Browsers cannot measure such small differences reliably |
+| Arena challenges | **Toy parameters or deliberate mistakes.** Quantum readings, timings and power traces are simulated |
 | Shaker as a tool | **Real.** You can point it at real code |
 | Bunker | **Real algorithms, experimental product** |
 
@@ -181,8 +182,9 @@ Nothing here can break real encryption.
 1. **Epicentre:** hide a number, run Shor's algorithm, and watch the lock open.
 2. **Simulator:** record the chat, jump to Q-Day, and watch it get read. Replay with hybrid.
 3. **Museum:** open The Missing Tamper Check. Run the broken version, then the correct one.
-4. **Shaker:** point at 1 of 11, then 11 of 11.
-5. **Bunker:** seal a file, open it, and drop an algorithm. Read the experimental warning aloud.
+4. **Arena:** solve Old Shift live, in six lines of Python.
+5. **Shaker:** point at 1 of 11, then 11 of 11.
+6. **Bunker:** seal a file, open it, and drop an algorithm. Read the experimental warning aloud.
 
 **Questions people will ask:**
 

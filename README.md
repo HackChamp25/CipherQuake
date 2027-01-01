@@ -14,6 +14,7 @@ New to all this? Open **Start here** on the site for seven short lessons, or rea
 | --- | --- | --- |
 | Epicentre | Run Shor's algorithm on simulated qubits, break a tiny RSA lock, and compare published estimates for a real attack | Open |
 | Museum | Explore real implementation bugs and trigger them safely | Open |
+| Arena | 25 challenges where you write the attack yourself, from a first cipher to power traces | Open |
 | Simulator | Record an encrypted chat, jump to a Q-Day you choose, watch it get cracked, then try hybrid protection | Open |
 | Shaker | Plant bugs in crypto code and report which ones the tests miss | Open |
 | Bunker | An experimental file vault that wraps one key with three different kinds of maths, and can drop one | Open, experimental |
@@ -25,6 +26,8 @@ New to all this? Open **Start here** on the site for seven short lessons, or rea
 ![Shor's algorithm running in the Epicentre: evenly spaced spikes, the reading, and the two prime factors](docs/epicentre.png)
 
 ## Run it
+
+The Arena's tests also need Python 3.8 or later. Without it they are skipped.
 
 You need Node 22.18 or later and pnpm 12 (`npm install -g pnpm`, or put `corepack` in front of each command).
 
@@ -43,6 +46,7 @@ pnpm preview             # serve the build
 pnpm --filter @cipherquake/web exec playwright install chromium firefox webkit   # once
 pnpm build && pnpm e2e   # browser tests, run against the build
 pnpm shake <config>      # plant bugs and test the tests, see packages/shaker
+python packages/arena/make.py   # rebuild the Arena's challenges and downloads
 pnpm measure             # re-measure toy failure rates (about 45 seconds)
 ```
 
@@ -53,12 +57,13 @@ The public site is [cipherquake.vercel.app](https://cipherquake.vercel.app). It 
 ## How it fits together
 
 ```
-apps/web               Hub and the pages for all five tools (Vite, React)
+apps/web               Hub and the pages for all six tools (Vite, React)
   src/seismo           The one needle: signal, recorder, status
   src/worker           Runs every demo and test off the main thread
   src/simulator        Chat, wiretap, attack and exposure arithmetic
   src/words.ts         The plain-language dictionary
   src/bunker           The vault's own worker, separate from the toy engine
+packages/arena         Challenges, handouts and solutions in Python, spoilers included
 packages/toy-engine    Toy KEM, signatures, curve, hybrid, file signer, seeded randomness
 packages/quantum-lab   Simulated qubits, Shor's algorithm, TOY-RSA
 packages/bug-library   One typed definition per bug, used by Museum and Shaker

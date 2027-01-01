@@ -10,3 +10,4 @@ board.html
 board.json
 .vercel/
 .env*
+__pycache__/

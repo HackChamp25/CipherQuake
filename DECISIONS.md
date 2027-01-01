@@ -102,6 +102,22 @@
 
 **The credit shows a name, a handle and a link the owner chose.** No email address appears anywhere on the site.
 
+## Arena
+
+**Players write the attack in Python on their own computer.** The site's strict Content-Security-Policy does not run visitors' code, and plain Python needs nothing installed.
+
+**Recorded data, no live servers.** Timings, failures and signatures come as files. The site keeps its promise of having no server.
+
+**Flags are for learning, not for ranking.** The site holds only their hashes, but the repository is public and includes every solution. So there is no leaderboard.
+
+**Every challenge has a tested solution.** The tests run each one from its handout and check the flag. CI fails if Python is missing.
+
+**Simulated data says so.** That covers the quantum readings, the timings and the power traces.
+
+**Statistical challenges were tried with other seeds.** The first version of Only the Failures could not be solved with one of them, so its signal was made stronger.
+
+**LLL is supplied, in exact integers.** The lesson is how to build the lattice. Exact arithmetic is slower but avoids rounding surprises.
+
 ## Going public
 
 **Two beginner pages.** Start here is a path in order. Words is for looking things up. The nav drops Stations, because the wordmark already leads home.

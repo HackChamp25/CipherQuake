@@ -215,6 +215,9 @@ importers:
 
   apps/web:
     dependencies:
+      '@cipherquake/arena':
+        specifier: workspace:*
+        version: link:../../packages/arena
       '@cipherquake/bug-library':
         specifier: workspace:*
         version: link:../../packages/bug-library
@@ -267,6 +270,12 @@ importers:
       vite:
         specifier: ^8.4.6
         version: 8.4.6(@types/node@26.6.12)
+
+  packages/arena:
+    dependencies:
+      '@noble/hashes':
+        specifier: ^2.5.1
+        version: 2.5.1
 
   packages/bug-library:
     dependencies:

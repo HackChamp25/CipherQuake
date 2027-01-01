@@ -33,6 +33,7 @@ export function Layout() {
           <NavLink to="/start">Start here</NavLink>
           <NavLink to="/epicentre">Epicentre</NavLink>
           <NavLink to="/museum">Museum</NavLink>
+          <NavLink to="/arena">Arena</NavLink>
           <NavLink to="/simulator">Simulator</NavLink>
           <NavLink to="/shaker">Shaker</NavLink>
           <NavLink to="/bunker">Bunker</NavLink>
@@ -46,8 +47,8 @@ export function Layout() {
       </main>
       <footer className="site-footer">
         <p>CipherQuake is open source under the MIT licence. It has no accounts, no tracking and no server.</p>
-        <p>Anyone can help build it. <a href="https://github.com/HackChamp25/CipherQuake">Get the source on GitHub</a>, or <a href="https://github.com/HackChamp25/CipherQuake/issues/new/choose">suggest an exhibit or report a mistake</a>.</p>
-        <p>Every attack here runs in your browser against small teaching versions of the algorithms. None of it works on real keys. The Bunker is the only tool that uses real ones.</p>
+        <p>Anyone can help build it. <a href="https://github.com/HackChamp25/CipherQuake">Get the source on GitHub</a>, or <a href="https://github.com/HackChamp25/CipherQuake/issues/new/choose">suggest an idea or report a mistake</a>.</p>
+        <p>Every attack here is against small or deliberately broken teaching versions of the algorithms. None of it works on real keys. The Bunker is the only tool that uses real ones.</p>
       </footer>
     </>
   )
