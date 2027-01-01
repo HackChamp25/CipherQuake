@@ -10,6 +10,6 @@
     "@noble/curves": "2.5.2",
     "@noble/hashes": "2.5.1",
     "@noble/post-quantum": "0.8.1",
-    "@webpqc/hqc": "0.2.0"
+    "@webpqc/hqc": "0.3.0"
   }
 }
