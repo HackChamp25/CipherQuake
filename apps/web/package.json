@@ -17,9 +17,9 @@
     "@cipherquake/quantum-lab": "workspace:*",
     "@cipherquake/shaker": "workspace:*",
     "@cipherquake/toy-engine": "workspace:*",
-    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.1",
-    "@fontsource/b612": "^5.3.1",
-    "@fontsource/fira-mono": "^5.3.1",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^6.0.0",
+    "@fontsource/b612": "^6.0.0",
+    "@fontsource/fira-mono": "^6.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-router": "^8.5.5"
