@@ -14,7 +14,8 @@ New to all this? Open **Start here** on the site for seven short lessons, or rea
 | --- | --- | --- |
 | Epicentre | Run Shor's algorithm on simulated qubits, break a tiny RSA lock, and compare published estimates for a real attack | Open |
 | Museum | Explore real implementation bugs and trigger them safely | Open |
-| Arena | 25 challenges where you write the attack yourself, from a first cipher to power traces | Open |
+| Arena | 35 challenges where you write the attack yourself, from a first cipher to power traces | Open |
+| Workbench | Six live experiments with the ideas behind the Arena: clocks, RSA, lattices, noise, fractions and timing | Open |
 | Simulator | Record an encrypted chat, jump to a Q-Day you choose, watch it get cracked, then try hybrid protection | Open |
 | Shaker | Plant bugs in crypto code and report which ones the tests miss | Open |
 | Bunker | An experimental file vault that wraps one key with three different kinds of maths, and can drop one | Open, experimental |
@@ -57,7 +58,7 @@ The public site is [cipherquake.vercel.app](https://cipherquake.vercel.app). It 
 ## How it fits together
 
 ```
-apps/web               Hub and the pages for all six tools (Vite, React)
+apps/web               Hub and the pages for every tool (Vite, React)
   src/seismo           The one needle: signal, recorder, status
   src/worker           Runs every demo and test off the main thread
   src/simulator        Chat, wiretap, attack and exposure arithmetic

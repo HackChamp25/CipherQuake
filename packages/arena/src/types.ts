@@ -4,6 +4,8 @@ export type Level = (typeof levels)[number]
 export interface Challenge {
   id: string
   title: string
+  /** Classical locks, or the quantum era: post-quantum schemes and quantum algorithms. */
+  era: 'classical' | 'quantum'
   level: Level
   /** The kind of cryptography being broken. */
   topic: string
@@ -18,6 +20,8 @@ export interface Challenge {
   attack: string
   defence: string
   /** A page on this site that covers the same idea. */
+  /** An experiment on the Workbench that teaches the key idea. */
+  bench?: 'clock' | 'rsa' | 'lattice' | 'noise' | 'fractions' | 'timing'
   /** Needed whenever the text names a person, a paper or a date. */
   sources?: { id: string; title: string; url: string }[]
   see?: { path: string; label: string }

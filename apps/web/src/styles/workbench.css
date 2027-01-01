@@ -1,0 +1,15 @@
+.experiment { display: grid; gap: 1.5rem clamp(1.5rem, 5vw, 4rem); padding-top: clamp(3rem, 6vw, 5rem); }
+.lattice { width: 100%; max-width: 30rem; display: block; }
+.lattice > circle { fill: #7f9a8c; }
+.arrow line { stroke: var(--ink); stroke-width: 0.35; stroke-dasharray: 0.9 0.5; }
+.arrow circle { fill: var(--ink); }
+.arrow-first line { stroke: var(--red-ink); stroke-dasharray: none; }
+.arrow-first circle { fill: var(--red-ink); }
+.bench-buttons { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+.bench [aria-disabled='true'] { opacity: 0.75; cursor: default; }
+.meter { height: 1.2rem; border: 2px solid var(--ink); }
+.meter div { height: 100%; background: var(--red-ink); }
+.arena-tools { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: end; justify-content: space-between; }
+@media (max-width: 60rem) { .experiment { grid-template-columns: minmax(0, 1fr); } }
+.bench-nav { margin-top: 2rem; }
+.bench-nav ol { position: static; flex-direction: row; gap: 0.4rem 1.6rem; }

@@ -19,8 +19,8 @@ const python = ['python', 'python3'].find((name) => {
   }
 })
 
-it('has five challenges at every level, in order', () => {
-  expect(challenges.map((c) => c.level)).toEqual(levels.flatMap((l) => Array<string>(5).fill(l)))
+it('has seven challenges at every level, in order', () => {
+  expect(challenges.map((c) => c.level)).toEqual(levels.flatMap((l) => Array<string>(7).fill(l)))
   expect(new Set(ids).size).toBe(ids.length)
 })
 

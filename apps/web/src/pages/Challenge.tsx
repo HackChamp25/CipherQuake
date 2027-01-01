@@ -73,8 +73,9 @@ function Lock({ challenge }: { challenge: Challenge }) {
             <p>{challenge.brief}</p>
             <p><strong>Your task:</strong> {challenge.goal}</p>
             <p><a className="button button-lamp" href={`/arena/${challenge.id}.zip`} download>Download the challenge</a></p>
-            <p className="note">Inside: challenge.py made the lock, output.json is what you captured, and toolkit.py has helpers such as unseal, solve_mod and lll. Keep them in one folder and write your attack beside them.</p>
+            <p className="note">Unpack it, open the folder and run <code>python attack.py</code>. That file is yours to finish. challenge.py made the lock, output.json is what you captured, and toolkit.py has helpers such as unseal, solve_mod and lll.</p>
           </div>
+          {challenge.bench && <p>New to the idea? <Link to={`/workbench#${challenge.bench}`}>Try it on the Workbench</Link> first.</p>}
           <Listing id={challenge.id} />
         </section>
 

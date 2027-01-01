@@ -11,6 +11,7 @@ import './styles/bunker.css'
 import './styles/epicentre.css'
 import './styles/learn.css'
 import './styles/arena.css'
+import './styles/workbench.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter, Route, Routes } from 'react-router'
@@ -19,6 +20,7 @@ import { ArenaPage } from './pages/Arena.tsx'
 import { ChallengePage } from './pages/Challenge.tsx'
 import { BunkerPage } from './pages/Bunker.tsx'
 import { StartPage } from './pages/Start.tsx'
+import { WorkbenchPage } from './pages/Workbench.tsx'
 import { WordsPage } from './pages/Words.tsx'
 import { EpicentrePage } from './pages/Epicentre.tsx'
 import { ExhibitPage } from './pages/Exhibit.tsx'
@@ -53,6 +55,7 @@ createRoot(root).render(
           <Route path="simulator" element={<SimulatorPage />} />
           <Route path="museum" element={<MuseumPage />} />
           <Route path="museum/:id" element={<ExhibitPage />} />
+          <Route path="workbench" element={<WorkbenchPage />} />
           <Route path="arena" element={<ArenaPage />} />
           <Route path="arena/:id" element={<ChallengePage />} />
           <Route path="*" element={<NotFoundPage />} />

@@ -116,6 +116,10 @@
 
 **Statistical challenges were tried with other seeds.** The first version of Only the Failures could not be solved with one of them, so its signal was made stronger.
 
+**Every download has a file to start from.** The tests run it for each challenge.
+
+**The Workbench is a page, not a seventh station.** It supports the Arena. Its sums run in the page, with fixed seeds, so the same setting always gives the same result.
+
 **LLL is supplied, in exact integers.** The lesson is how to build the lattice. Exact arithmetic is slower but avoids rounding surprises.
 
 ## Going public

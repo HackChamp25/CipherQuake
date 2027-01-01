@@ -34,6 +34,7 @@ export function Layout() {
           <NavLink to="/epicentre">Epicentre</NavLink>
           <NavLink to="/museum">Museum</NavLink>
           <NavLink to="/arena">Arena</NavLink>
+          <NavLink to="/workbench">Workbench</NavLink>
           <NavLink to="/simulator">Simulator</NavLink>
           <NavLink to="/shaker">Shaker</NavLink>
           <NavLink to="/bunker">Bunker</NavLink>

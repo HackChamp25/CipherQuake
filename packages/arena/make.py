@@ -13,6 +13,19 @@ import zipfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 HANDOUTS = HERE / "handouts"
+STARTER = '''"""Your attack goes here. Run it with: python attack.py"""
+import json
+
+import challenge  # the code that made the lock, for its helper functions
+from toolkit import key_of, unseal  # have a look inside: there is more
+
+with open("output.json", encoding="utf-8") as file:
+    data = json.load(file)
+
+# What did we capture?
+for name, value in data.items():
+    print(name, "=", str(value)[:100])
+'''
 DOWNLOADS = HERE.parent.parent / "apps" / "web" / "public" / "arena"
 sys.path.insert(0, str(HANDOUTS))
 
@@ -42,6 +55,16 @@ FLAGS = {
     "chain-reaction": "cq{one_cheap_rng_broke_it_all}",
     "both-locks": "cq{hybrid_means_break_both}",
     "few-too-many": "cq{few_means_few}",
+    "wandering-key": "cq{five_small_ciphers}",
+    "almost-equations": "cq{close_enough_is_enough}",
+    "shared-primes": "cq{two_keys_one_prime}",
+    "carry-on-hashing": "cq{use_hmac_instead}",
+    "backpack": "cq{the_lattice_packed_it}",
+    "many-small-clocks": "cq{smooth_is_not_good}",
+    "one-glitch": "cq{always_check_your_work}",
+    "mostly-right": "cq{errors_must_be_everywhere}",
+    "two-kinds-of-noise": "cq{noise_needs_variety}",
+    "masked-ball": "cq{two_secrets_dance_together}",
 }
 
 
@@ -56,10 +79,13 @@ def main():
         text = json.dumps(data, separators=(",", ":"))
         (HANDOUTS / name / "output.json").write_bytes(text.encode() + b"\n")
         with zipfile.ZipFile(DOWNLOADS / (name + ".zip"), "w", zipfile.ZIP_DEFLATED) as z:
-            for file in (HANDOUTS / name / "challenge.py", HANDOUTS / name / "output.json", HANDOUTS / "toolkit.py"):
-                info = zipfile.ZipInfo(name + "/" + file.name, (2027, 1, 1, 0, 0, 0))
+            files = {f: (HANDOUTS / name / f).read_bytes() for f in ("challenge.py", "output.json")}
+            files["toolkit.py"] = (HANDOUTS / "toolkit.py").read_bytes()
+            files["attack.py"] = STARTER.encode()
+            for file, content in files.items():
+                info = zipfile.ZipInfo(name + "/" + file, (2027, 1, 1, 0, 0, 0))
                 info.compress_type = zipfile.ZIP_DEFLATED
-                z.writestr(info, file.read_bytes().replace(b"\r\n", b"\n"))
+                z.writestr(info, content.replace(b"\r\n", b"\n"))
         print("%-20s %8d bytes" % (name, len(text)))
     lines = ["  '%s': '%s'," % (k, hashlib.sha256(v.encode()).hexdigest()) for k, v in FLAGS.items()]
     (HERE / "src" / "flags.ts").write_bytes(

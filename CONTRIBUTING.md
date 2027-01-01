@@ -50,11 +50,11 @@ Write plainly. No hype, no "unbreakable", no scare stories. Record choices that 
 
 ## Add an Arena challenge
 
-1. Write `packages/arena/handouts/<id>/challenge.py` with a `make(flag, rng)` function that returns everything the player receives. Plain Python only. Use toy parameters or a deliberate mistake, and say so when data is simulated.
+1. Write `packages/arena/handouts/<id>/challenge.py` with a `make(flag, rng)` function that returns everything the player receives. Plain Python only. Set `era`, and `bench` if a Workbench experiment fits. Use toy parameters or a deliberate mistake, and say so when data is simulated.
 2. Write `packages/arena/solutions/<id>.py`. It may use only the handout and the toolkit, and must print the flag.
 3. Add a flag to `packages/arena/make.py` and an entry to `packages/arena/src/challenges.ts`, then run `python packages/arena/make.py <id>`.
 4. Try other random seeds. A challenge that depends on luck is a bad challenge.
-5. `arena.test.ts` expects five challenges per level, and some texts say "twenty-five" or "25". Update them.
+5. `arena.test.ts` expects seven challenges per level, and some texts say "thirty-five" or "35". Update them.
 
 ## Update the figures
 

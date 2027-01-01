@@ -3,7 +3,7 @@ import type { Challenge } from './types.ts'
 export const challenges: readonly Challenge[] = [
   // Beginner
   {
-    id: 'old-shift', title: 'Old Shift', level: 'Beginner', topic: 'Classical cipher',
+    id: 'old-shift', era: 'classical', title: 'Old Shift', level: 'Beginner', topic: 'Classical cipher',
     tagline: 'Every letter moved the same number of places. How many?',
     brief: 'The night watch hides its password by sliding each letter along the alphabet. Everyone on the shift knows the number of places. You do not.',
     goal: 'Undo the shift and read the password at the end of the message.',
@@ -13,7 +13,7 @@ export const challenges: readonly Challenge[] = [
     see: { path: '/start', label: 'Start here: how keys work' },
   },
   {
-    id: 'one-byte', title: 'One Byte to Hide Them', level: 'Beginner', topic: 'XOR',
+    id: 'one-byte', era: 'classical', title: 'One Byte to Hide Them', level: 'Beginner', topic: 'XOR',
     tagline: 'A computer-age cipher with a key that fits in one byte.',
     brief: 'XOR is the basic move of modern encryption: combine a bit of message with a bit of key. This logger uses it on every byte, always with the same byte of key.',
     goal: 'Find the key byte and read the log.',
@@ -22,7 +22,7 @@ export const challenges: readonly Challenge[] = [
     defence: 'XOR is fine when the key bytes are unpredictable, as long as the message and never repeated. Stream ciphers exist to produce such bytes.',
   },
   {
-    id: 'clockwork', title: 'Clockwork', level: 'Beginner', topic: 'Modular arithmetic',
+    id: 'clockwork', era: 'classical', bench: 'clock', title: 'Clockwork', level: 'Beginner', topic: 'Modular arithmetic',
     tagline: 'Multiply, add, wrap around. Then run the clock backwards.',
     brief: 'Cryptography does its sums on a clock: go past the top and you start again from zero. Here the clock has 257 hours, and each character c becomes a × c + b.',
     goal: 'Find a and b, then undo them. You already know how every flag begins.',
@@ -31,7 +31,7 @@ export const challenges: readonly Challenge[] = [
     defence: 'A good cipher stays safe even when the attacker knows plenty of matching plaintext. Simple linear formulas never do.',
   },
   {
-    id: 'pocket-rsa', title: 'Pocket RSA', level: 'Beginner', topic: 'RSA',
+    id: 'pocket-rsa', era: 'classical', bench: 'rsa', title: 'Pocket RSA', level: 'Beginner', topic: 'RSA',
     tagline: 'The famous lock, built from primes you can find by counting.',
     brief: 'RSA publishes the product of two primes and keeps the primes private. That is safe only while nobody can split the product.',
     goal: 'Factor n, work out the private exponent and decrypt the blocks.',
@@ -41,7 +41,7 @@ export const challenges: readonly Challenge[] = [
     see: { path: '/epicentre', label: 'Epicentre: factor with simulated qubits' },
   },
   {
-    id: 'two-strangers', title: 'Two Strangers', level: 'Beginner', topic: 'Diffie-Hellman',
+    id: 'two-strangers', era: 'classical', title: 'Two Strangers', level: 'Beginner', topic: 'Diffie-Hellman',
     tagline: 'You heard both halves of the conversation. Find the secret they share.',
     brief: 'Alice and Bob agreed on a secret in public. Each raised g to a private power and sent the result. You recorded everything they sent.',
     goal: 'Recover one private number, compute the shared secret and open the box.',
@@ -50,9 +50,28 @@ export const challenges: readonly Challenge[] = [
     defence: 'Real systems use groups so large that no known classical method works in useful time. Shor’s algorithm would also solve this problem on a large quantum computer.',
     see: { path: '/simulator', label: 'Simulator: record now, decrypt later' },
   },
+  {
+    id: 'wandering-key', era: 'classical', title: 'Wandering Key', level: 'Beginner', topic: 'Repeating-key XOR',
+    tagline: 'One byte was too easy, so they used five. Again and again.',
+    brief: 'The logger learned from One Byte to Hide Them. Now it XORs with a key of five bytes, and starts over when it reaches the end.',
+    goal: 'Recover the five key bytes and read the page.',
+    hints: ['Look only at every fifth byte. What key do those share?', 'You have five separate one-byte puzzles. For each, try all 256 keys and score how much the result looks like English.', 'The space is the most common character in English text. Give spaces extra points, plus one for each letter.'],
+    attack: 'Splitting the text into five columns turned one problem with 2^40 keys into five with 256 each. Letter frequencies did the rest.',
+    defence: 'Never repeat a keystream. A longer repeated key only means more columns.',
+  },
+  {
+    id: 'almost-equations', era: 'quantum', title: 'Almost Equations', level: 'Beginner', topic: 'Learning with errors',
+    tagline: 'Every clue is slightly wrong. Your first post-quantum lock.',
+    brief: 'This is the idea behind ML-KEM, shrunk until it fits in your pocket: three secret numbers on a clock with 97 hours, and twelve clues that may each be off by one.',
+    goal: 'Find the three numbers.',
+    hints: ['Ordinary algebra fails, because the clues contradict each other. What else can you do with so few possibilities?', 'There are 97 × 97 × 97 possible secrets, fewer than a million.', 'Keep a secret if, for every clue, (b - a·s + 1) % 97 is 0, 1 or 2. Only one should survive.'],
+    attack: 'You tried every secret and kept the one that nearly fitted everything. That works only because there are so few.',
+    defence: 'Use more unknowns. With hundreds of them instead of three, trying every secret is out of the question, and no fast method is known.',
+    bench: 'noise',
+  },
   // Intermediate
   {
-    id: 'said-twice', title: 'Said Twice', level: 'Intermediate', topic: 'Stream cipher misuse',
+    id: 'said-twice', era: 'classical', title: 'Said Twice', level: 'Intermediate', topic: 'Stream cipher misuse',
     tagline: 'A strong cipher, a strong key, and one repeated number.',
     brief: 'The harbour office encrypts with a proper stream cipher. Its nonce, the number that must change for every message, is stuck at zero. One of the two messages was later read out on the radio.',
     goal: 'Read the private message without ever finding the key.',
@@ -61,7 +80,7 @@ export const challenges: readonly Challenge[] = [
     defence: 'Never use a nonce twice with the same key. Where that is hard to promise, use a cipher designed to survive mistakes, known as misuse-resistant encryption.',
   },
   {
-    id: 'no-padding', title: 'Nothing Added', level: 'Intermediate', topic: 'RSA misuse',
+    id: 'no-padding', era: 'classical', bench: 'rsa', title: 'Nothing Added', level: 'Intermediate', topic: 'RSA misuse',
     tagline: 'The modulus is large enough this time. The message is not.',
     brief: 'The sender raised the message to the power 3 and reduced it modulo n, as the textbook says. Factoring n is not the way in.',
     goal: 'Recover the message.',
@@ -70,7 +89,7 @@ export const challenges: readonly Challenge[] = [
     defence: 'Never use RSA without padding. A scheme such as OAEP mixes in randomness and fills the whole modulus.',
   },
   {
-    id: 'close-neighbours', title: 'Close Neighbours', level: 'Intermediate', topic: 'RSA key generation',
+    id: 'close-neighbours', era: 'classical', bench: 'rsa', title: 'Close Neighbours', level: 'Intermediate', topic: 'RSA key generation',
     tagline: 'Two big primes that live on the same street.',
     brief: 'The key generator picked a random 256-bit prime, then went looking for a second one not far away.',
     goal: 'Factor n without trying divisors, then decrypt.',
@@ -79,7 +98,7 @@ export const challenges: readonly Challenge[] = [
     defence: 'Choose the two primes independently at random. Standards also require them to be a minimum distance apart.',
   },
   {
-    id: 'missing-noise', title: 'The Missing Noise', level: 'Intermediate', topic: 'Lattices',
+    id: 'missing-noise', era: 'quantum', bench: 'noise', title: 'The Missing Noise', level: 'Intermediate', topic: 'Lattices',
     tagline: 'Post-quantum maths with its one vital ingredient left out.',
     brief: 'Here are 40 equations about 32 secret numbers modulo 3329. In learning with errors, each answer is meant to be slightly wrong.',
     goal: 'Solve for s and open the box.',
@@ -89,7 +108,7 @@ export const challenges: readonly Challenge[] = [
     see: { path: '/start', label: 'Start here: new locks hide the secret in noise' },
   },
   {
-    id: 'one-time-only', title: 'One Time Only', level: 'Intermediate', topic: 'Hash-based signatures',
+    id: 'one-time-only', era: 'quantum', title: 'One Time Only', level: 'Intermediate', topic: 'Hash-based signatures',
     tagline: 'A signature key that should have been thrown away after one use.',
     brief: 'Lamport signatures need nothing but a hash function. To sign, you reveal half of your secrets, chosen by the message. The night logger has now signed six messages with one key.',
     goal: 'Forge the signature on “Open the vault”. The forged signature is the key to the box.',
@@ -97,9 +116,28 @@ export const challenges: readonly Challenge[] = [
     attack: 'Each extra signature revealed more of the private key. After six, you had every piece the target needed.',
     defence: 'Use each one-time key once. Schemes such as SLH-DSA manage a huge tree of keys so that the signer does not have to remember which were used.',
   },
+  {
+    id: 'shared-primes', era: 'classical', title: 'Born at the Same Moment', level: 'Intermediate', topic: 'RSA key generation',
+    tagline: 'Forty strong keys. Two of them know each other.',
+    brief: 'Forty new devices made their RSA keys seconds after being switched on, with hardly any randomness gathered. Each key looks fine on its own.',
+    goal: 'Decrypt the message sent to one of the devices.',
+    hints: ['Comparing keys is allowed.', 'If two moduli share a prime, their greatest common divisor is that prime.', 'Take math.gcd of the target modulus with each of the others. One answer is not 1.'],
+    attack: 'Factoring one modulus is hard. Finding a factor two of them share is arithmetic the ancient Greeks knew.',
+    defence: 'Do not make keys before the random generator is ready. Anyone who can collect many keys can compare them all.',
+    bench: 'rsa',
+  },
+  {
+    id: 'carry-on-hashing', era: 'classical', title: 'Carry On Hashing', level: 'Intermediate', topic: 'Hash misuse',
+    tagline: 'You do not know the secret. The hash remembers it for you.',
+    brief: 'A door checks SHA-256(secret + message). You hold a valid check value for “user=visitor&door=museum” and would like one for a message that ends in “&door=vault”.',
+    goal: 'Compute the check value of the longer message, without the secret.',
+    hints: ['SHA-256 works through its input in blocks, and its output is its complete internal state.', 'So a check value is a save point. Load it, and carry on hashing from there.', 'You need your own SHA-256 that can start from any state. Feed it the extra text, then padding for the total length: 64 bytes already hashed plus the extra.'],
+    attack: 'This is a length-extension attack. The hash gave away its whole state, so you continued where the server had stopped.',
+    defence: 'Use HMAC, which hashes twice with the key. SHA-3 was also designed so that its output does not reveal the whole state.',
+  },
   // Advanced
   {
-    id: 'quantum-echo', title: 'Quantum Echo', level: 'Advanced', topic: 'Shor’s algorithm',
+    id: 'quantum-echo', era: 'quantum', bench: 'fractions', title: 'Quantum Echo', level: 'Advanced', topic: 'Shor’s algorithm',
     tagline: 'The quantum computer has done its part. Finish the job.',
     brief: 'You have nine readings from the quantum step of Shor’s algorithm, run on a 256-bit RSA modulus. Three are junk. The readings are simulated: no quantum computer can do this today.',
     goal: 'Turn a reading into the period of a, the period into factors, and the factors into the message.',
@@ -109,7 +147,7 @@ export const challenges: readonly Challenge[] = [
     see: { path: '/epicentre', label: 'Epicentre: watch the quantum half' },
   },
   {
-    id: 'first-reduction', title: 'First Reduction', level: 'Advanced', topic: 'Lattices',
+    id: 'first-reduction', era: 'quantum', bench: 'lattice', title: 'First Reduction', level: 'Advanced', topic: 'Lattices',
     tagline: 'The noise is back. Now you need geometry.',
     brief: 'These are real learning-with-errors equations with small errors, but only 16 unknowns. Elimination will fail. A lattice will not.',
     goal: 'Recover the small secret s.',
@@ -118,7 +156,7 @@ export const challenges: readonly Challenge[] = [
     defence: 'Dimension. The work needed grows very quickly as it rises: ML-KEM uses at least 512 dimensions, not 16.',
   },
   {
-    id: 'same-mask', title: 'Same Mask Twice', level: 'Advanced', topic: 'Lattice signatures',
+    id: 'same-mask', era: 'quantum', title: 'Same Mask Twice', level: 'Advanced', topic: 'Lattice signatures',
     tagline: 'Two signatures, one mask, no secret left.',
     brief: 'An ML-DSA-style signature is z = y + c × s. The mask y hides the secret s. This pump controller makes its mask once, when it starts.',
     goal: 'Recover s from two signatures.',
@@ -128,7 +166,7 @@ export const challenges: readonly Challenge[] = [
     see: { path: '/museum/dilithium-2017', label: 'Museum: the original Dilithium bug' },
   },
   {
-    id: 'downhill-only', title: 'Downhill Only', level: 'Advanced', topic: 'Hash-based signatures',
+    id: 'downhill-only', era: 'quantum', title: 'Downhill Only', level: 'Advanced', topic: 'Hash-based signatures',
     tagline: 'You cannot walk a hash chain backwards. Who said you need to?',
     brief: 'Winternitz signatures reveal a point part-way along each of 16 hash chains. Anyone can walk forwards. The designer dropped the checksum because it “only made signatures longer”.',
     goal: 'Forge a signature on the transfer to Mallory.',
@@ -137,7 +175,7 @@ export const challenges: readonly Challenge[] = [
     defence: 'The checksum moves the other way: raise a message digit and a checksum digit must fall, which would mean walking backwards. Even with it, each key should sign only once.',
   },
   {
-    id: 'hidden-mirror', title: 'Hidden Mirror', level: 'Advanced', topic: 'Simon’s algorithm',
+    id: 'hidden-mirror', era: 'quantum', title: 'Hidden Mirror', level: 'Advanced', topic: 'Simon’s algorithm',
     tagline: 'Each quantum reading knows one bit about the secret.',
     brief: 'A function gives the same answer for x and for x XOR s. Each run of Simon’s algorithm returns a random y for which the dot product y · s is even. You have 140 readings, drawn from that distribution without a quantum computer.',
     goal: 'Find the 128-bit secret s.',
@@ -145,9 +183,29 @@ export const challenges: readonly Challenge[] = [
     attack: 'Linear algebra over single bits found the secret from about 128 readings. A classical attacker without structure to exploit would need around 2^64 evaluations to find a matching pair.',
     defence: 'Simon’s algorithm threatens some symmetric designs, but only if the attacker can query them in quantum superposition. That is a much stronger power than listening to traffic.',
   },
+  {
+    id: 'backpack', era: 'classical', title: 'Backpack', level: 'Advanced', topic: 'Knapsack and lattices',
+    tagline: 'Thirty-two weights, one total. Which ones are in the bag?',
+    brief: 'Exactly half of these 32 weights add up to the total. Trying every choice would take hundreds of millions of sums. There is a more elegant way.',
+    goal: 'Find which weights were chosen, as a list of 0s and 1s.',
+    hints: ['A choice that hits the total exactly is a short vector in the right lattice.', 'One row per weight: a 2 on the diagonal and the weight, multiplied by something large, in the last column. Add a final row of -1s with minus the total.', 'After lll, look for a row that ends in zero with every other entry +1 or -1. Those are your 1s and 0s. An extra column holding 1 in the final row tells you the sign.'],
+    attack: 'The weights are long numbers and there are few of them, so the true answer is by far the shortest vector around. LLL walks straight to it.',
+    defence: 'Hard problems have easy corners. Early knapsack ciphers fell to lattice attacks like this one, so a new scheme needs years of study before anyone relies on it.',
+    bench: 'lattice',
+  },
+  {
+    id: 'many-small-clocks', era: 'classical', title: 'Many Small Clocks', level: 'Advanced', topic: 'Diffie-Hellman',
+    tagline: 'A 256-bit prime, hiding a row of tiny ones.',
+    brief: 'This Diffie-Hellman prime is far too large to count through. But p - 1 is a product of small primes, and nobody checked.',
+    goal: 'Recover the shared secret.',
+    hints: ['Factor p - 1. Trial division is enough.', 'Raise both g and Alice’s number to the power (p - 1) / f. The result lives on a clock with only f hours, so you can count.', 'That gives her private number modulo each f. Join the pieces with the Chinese remainder theorem.'],
+    attack: 'This is the Pohlig-Hellman method. One enormous problem split into sixteen or so small ones, each solved by counting.',
+    defence: 'Use a group whose size has a very large prime factor. Standard groups are chosen that way, so do not invent your own.',
+    bench: 'clock',
+  },
   // Expert
   {
-    id: 'slow-division', title: 'Slow Division', level: 'Expert', topic: 'Timing side channel',
+    id: 'slow-division', era: 'quantum', bench: 'timing', title: 'Slow Division', level: 'Expert', topic: 'Timing side channel',
     tagline: 'The answer is always correct. The time it takes is not innocent.',
     brief: 'A lattice decryption divides by q, and the processor takes longer over bigger numbers. You sent 192 chosen ciphertexts and timed each one 200 times. The timings are simulated.',
     goal: 'Recover all 32 secret coefficients from the clock.',
@@ -157,7 +215,7 @@ export const challenges: readonly Challenge[] = [
     see: { path: '/museum/kyberslash', label: 'Museum: KyberSlash' },
   },
   {
-    id: 'only-the-failures', title: 'Only the Failures', level: 'Expert', topic: 'Decryption failures',
+    id: 'only-the-failures', era: 'quantum', bench: 'noise', title: 'Only the Failures', level: 'Expert', topic: 'Decryption failures',
     tagline: 'Three thousand things that went wrong, all in the same direction.',
     brief: 'This scheme’s noise limit is far too tight, so decryption often fails. Someone kept the small random numbers behind 3,000 failing ciphertexts. No other output was recorded.',
     goal: 'Recover the secret key from the list of failures.',
@@ -167,7 +225,7 @@ export const challenges: readonly Challenge[] = [
     see: { path: '/museum/tamper-check', label: 'Museum: The Missing Tamper Check' },
   },
   {
-    id: 'no-second-thoughts', title: 'No Second Thoughts', level: 'Expert', topic: 'Lattice signatures',
+    id: 'no-second-thoughts', era: 'quantum', bench: 'timing', title: 'No Second Thoughts', level: 'Expert', topic: 'Lattice signatures',
     tagline: 'The signer skipped the boring loop that throws work away.',
     brief: 'The masks are fresh and random. The challenges are honest. But ML-DSA-style signing should discard some responses and try again, and this signer never does. You have 2,500 signatures.',
     goal: 'Recover s.',
@@ -176,7 +234,7 @@ export const challenges: readonly Challenge[] = [
     defence: 'Keep rejection sampling. Throwing away the responses whose size depends on the secret makes the published ones independent of it.',
   },
   {
-    id: 'needle-in-a-code', title: 'Needle in a Code', level: 'Expert', topic: 'Code-based cryptography',
+    id: 'needle-in-a-code', era: 'quantum', title: 'Needle in a Code', level: 'Expert', topic: 'Code-based cryptography',
     tagline: 'Ten flipped bits among 128. Guess where they are not.',
     brief: 'Code-based schemes such as Classic McEliece and HQC rest on a hard problem: find a few errors from their syndrome. This code is random and small. Trying every set of ten would take about 2^48 steps.',
     goal: 'Find the ten error positions.',
@@ -187,7 +245,7 @@ export const challenges: readonly Challenge[] = [
     see: { path: '/bunker', label: 'Bunker: uses HQC as one of three locks' },
   },
   {
-    id: 'short-nonces', title: 'A Little Short', level: 'Expert', topic: 'Nonce bias',
+    id: 'short-nonces', era: 'classical', bench: 'lattice', title: 'A Little Short', level: 'Expert', topic: 'Nonce bias',
     tagline: 'Fresh, secret, random. And 32 bits too small.',
     brief: 'This DSA signer should draw each nonce from a 96-bit range. It asks for 64 random bits and thinks no more about it. You have seven signatures.',
     goal: 'Recover the private key x.',
@@ -195,9 +253,29 @@ export const challenges: readonly Challenge[] = [
     attack: 'Each signature gave away 32 bits of information about one 96-bit key. LLL gathered them up.',
     defence: 'Draw nonces uniformly from the whole range, or derive them from the key and message by a vetted method. A few missing bits are enough to be dangerous.',
   },
+  {
+    id: 'one-glitch', era: 'classical', title: 'One Glitch', level: 'Expert', topic: 'Fault attack',
+    tagline: 'Twelve signatures. One was made during a power dip.',
+    brief: 'The meter signs each reading with RSA, working modulo p and q separately because it is faster. During one signature, a voltage dip flipped a single bit.',
+    goal: 'Use the broken signature to decrypt the message.',
+    hints: ['Find the broken one: raise each signature to the power e and compare it with the hash.', 'The fault hit only the half modulo p. The other half is still correct.', 'So s^e - m is divisible by q but not by p. Take its greatest common divisor with n.'],
+    attack: 'The bad signature was right modulo one prime and wrong modulo the other. That difference contains a factor of n.',
+    defence: 'Verify every signature before releasing it. The check is cheap, and it turns a lost key into an error message.',
+    bench: 'rsa',
+  },
+  {
+    id: 'mostly-right', era: 'quantum', title: 'Mostly Right', level: 'Expert', topic: 'Learning with errors',
+    tagline: 'The errors are huge. They are just not always there.',
+    brief: 'A faulty generator returns zero four times out of five. The other times it returns something enormous. You have 160 equations in 24 unknowns and no way to tell the good ones.',
+    goal: 'Recover s.',
+    hints: ['Short-vector attacks dislike huge errors. Look for a different weakness.', 'If you picked 24 exact equations, elimination would give the answer. How likely is that by chance?', 'About 1 in 200. Pick 24 at random, solve, and count how many of the 160 agree. The right answer satisfies most of them.'],
+    attack: 'The size of an error does not matter if it is often missing. Guessing a clean set and checking it is the same idea as information-set decoding in Needle in a Code.',
+    defence: 'Noise must be present everywhere. Test the output of the noise generator, and stop if it looks stuck.',
+    bench: 'noise',
+  },
   // God
   {
-    id: 'listening-in', title: 'Listening In', level: 'God', topic: 'Power analysis',
+    id: 'listening-in', era: 'quantum', bench: 'timing', title: 'Listening In', level: 'God', topic: 'Power analysis',
     tagline: 'The chip never says a word. Its power supply does.',
     brief: 'You measured the power used by a chip multiplying its secret polynomial by 250 known ones. Each result leaks roughly how many of its bits are 1. The start of each trace wanders, and the whole recording is noisy. The traces are simulated.',
     goal: 'Recover the secret polynomial, as small numbers.',
@@ -206,7 +284,7 @@ export const challenges: readonly Challenge[] = [
     defence: 'Masking splits each secret into random shares, so no single measurement depends on it. Shuffling the order of operations adds noise. Constant-time code alone does not stop this.',
   },
   {
-    id: 'shape-of-a-secret', title: 'The Shape of a Secret', level: 'God', topic: 'Lattice signatures',
+    id: 'shape-of-a-secret', era: 'quantum', title: 'The Shape of a Secret', level: 'God', topic: 'Lattice signatures',
     tagline: 'Twelve thousand harmless points, drawing a picture.',
     brief: 'An early idea for lattice signatures was to round using the secret basis. Each signature is valid and short. Together, they fill a slanted five-dimensional box whose edges are the private key.',
     goal: 'Recover the five basis vectors. Put them in the agreed form with tidy().',
@@ -216,7 +294,7 @@ export const challenges: readonly Challenge[] = [
     sources: [{ id: 'nguyen-regev', title: 'P. Q. Nguyen and O. Regev, “Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures” (2006)', url: 'https://link.springer.com/chapter/10.1007/11761679_17' }],
   },
   {
-    id: 'chain-reaction', title: 'Chain Reaction', level: 'God', topic: 'Chained attack',
+    id: 'chain-reaction', era: 'quantum', bench: 'lattice', title: 'Chain Reaction', level: 'God', topic: 'Chained attack',
     tagline: 'Nothing here is broken enough on its own.',
     brief: 'The key exchange is sound and its noise is present. But one cheap generator makes everything on this server, from the public session numbers to the private key. Visitors see only the top 32 of 61 bits.',
     goal: 'Get from six session numbers to the customer’s secret bits.',
@@ -226,7 +304,7 @@ export const challenges: readonly Challenge[] = [
     see: { path: '/museum/bad-dice', label: 'Museum: Bad Dice' },
   },
   {
-    id: 'both-locks', title: 'Both Locks', level: 'God', topic: 'Hybrid key exchange',
+    id: 'both-locks', era: 'quantum', bench: 'lattice', title: 'Both Locks', level: 'God', topic: 'Hybrid key exchange',
     tagline: 'The hybrid did its job. Now break it twice.',
     brief: 'This connection mixes a classical secret and a lattice secret into one key. Half an answer opens nothing. The classical group has about 38 bits, and a memory dump caught 28 of the 44 lattice coefficients.',
     goal: 'Recover both secrets and open the box with key_of([classical, s]).',
@@ -236,12 +314,33 @@ export const challenges: readonly Challenge[] = [
     see: { path: '/museum/zero-lock', label: 'Museum: The Lock That Was Zero' },
   },
   {
-    id: 'few-too-many', title: 'Few Too Many', level: 'God', topic: 'Hash-based signatures',
+    id: 'few-too-many', era: 'quantum', title: 'Few Too Many', level: 'God', topic: 'Hash-based signatures',
     tagline: 'A few-time signature met a busy month.',
     brief: 'FORS, a building block of SLH-DSA, can safely sign a few messages per key. This small copy has signed 29. Among 3,000 possible orders to release the archive, exactly one can now be forged.',
     goal: 'Find the order you can sign, and sign it.',
     hints: ['Each signature reveals one secret leaf in each of eight trees. Collect everything that is public.', 'You do not choose which leaves an order needs. But you do have 3,000 orders to choose from.', 'For each order, check whether all eight of its leaves are known. Join those eight hex strings, hash them, and open the box with the same number.'],
     attack: 'You searched for a message that fitted the secrets you already had. About a third of the leaves were public, and 3,000 tries were enough to hit eight of them at once.',
     defence: 'SLH-DSA chooses a key at random from an enormous number of them, and sizes the trees so that occasional reuse stays safe. It also mixes secret-dependent randomness into the digest, which stops attackers searching offline for a convenient message.',
+  },
+  {
+    id: 'two-kinds-of-noise', era: 'quantum', title: 'Two Kinds of Noise', level: 'God', topic: 'Algebraic attack',
+    tagline: 'Every error is 0 or 1. That is an equation.',
+    brief: 'Every one of these equations has noise, but it is only ever 0 or 1, and the server gave you 260 of them for 20 unknowns. The secret is uniform, so there is nothing small to look for in it.',
+    goal: 'Recover s with algebra alone. No lattice needed.',
+    hints: ['If e is 0 or 1, then e × (e - 1) = 0. No noise is left in that statement.', 'Put e = b - a·s into it. You get an exact equation of degree two in the secret numbers.', 'Treat each product s_i × s_j as a new unknown. That makes 210 products plus 20 originals: 230 unknowns and 260 linear equations. solve_mod does the rest.'],
+    attack: 'This is linearisation, the idea behind the Arora-Ge attack. Noise with few possible values satisfies an exact polynomial, and enough samples turn the polynomial into linear equations.',
+    defence: 'Use noise with enough different values and limit the number of samples. Both push up the degree or starve the attack.',
+    sources: [{ id: 'arora-ge', title: 'S. Arora and R. Ge, “New Algorithms for Learning in Presence of Errors” (2011)', url: 'https://link.springer.com/chapter/10.1007/978-3-642-22006-7_34' }],
+    bench: 'noise',
+  },
+  {
+    id: 'masked-ball', era: 'classical', title: 'Masked Ball', level: 'God', topic: 'Second-order power analysis',
+    tagline: 'They added the defence from Listening In. Break that too.',
+    brief: 'The chip now hides every secret behind a fresh random mask. It handles the mask, then the masked value, and neither depends on the key. You have 2,500 simulated traces.',
+    goal: 'Recover the eight key bytes.',
+    hints: ['Correlating either measurement with a guess gives nothing. What about both together?', 'Subtract the average from each half, then multiply the two halves of the same trace. That product does depend on the hidden value.', 'When the hidden value has many 1 bits, the product tends to be negative. For each key guess, correlate the product with the bit count of table[plaintext ^ guess], and take the most negative.'],
+    attack: 'This is a second-order attack. Two measurements that are each pure noise can still move together, and how they move gave the key away.',
+    defence: 'Use more shares. Each one forces the attacker to combine more noisy points, and the number of traces needed grows quickly as long as there is enough noise.',
+    bench: 'timing',
   },
 ]

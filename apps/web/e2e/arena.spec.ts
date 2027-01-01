@@ -5,7 +5,7 @@ import { expect, test } from './fixtures.ts'
 test('arena: lists every challenge and opens one', async ({ page }) => {
   await page.goto('/arena')
   await expect(page.locator('.arena-record')).toHaveCount(challenges.length)
-  await page.getByRole('link', { name: /Old Shift/ }).click()
+  await page.locator('.arena-record', { hasText: 'Old Shift' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Old Shift')
   await expect(page.locator('.arena-code')).toContainText('def shift(text, places)')
 })
