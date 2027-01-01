@@ -14,7 +14,8 @@ test('workbench: every experiment reacts', async ({ page }) => {
   await expect(page.getByTestId('bench-rsa')).toContainText('choose two different ones')
 
   const lattice = page.getByTestId('bench-lattice')
-  for (let i = 0; i < 8; i++) await lattice.getByRole('button', { name: 'Take one step' }).click()
+  const step = lattice.getByRole('button', { name: 'Take one step' })
+  for (let i = 0; i < 8 && (await step.getAttribute('aria-disabled')) !== 'true'; i++) await step.click()
   await expect(lattice).toContainText('Finished')
   await expect(lattice).toContainText('length 3.2')
   await lattice.getByRole('button', { name: 'Another lattice' }).click()
